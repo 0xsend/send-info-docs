@@ -49,6 +49,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/docs/legal/licenses',
+        destination: '/docs/legal/disclaimer',
+        permanent: true,
+      },
+      {
         source: '/docs/legal/terms-of-service',
         destination: '/docs/legal/terms-of-use',
         permanent: true,

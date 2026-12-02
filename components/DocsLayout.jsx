@@ -53,7 +53,6 @@ const heroItemIcons = {
   'miscellaneous/brand-links-assets': <HeroIcon name="campaign" />,
   'legal/affiliate-marketing-disclaimer': <HeroIcon name="handshake" />,
   'legal/disclaimer': <HeroIcon name="warning" />,
-  'legal/licenses': <HeroIcon name="info" />,
   'legal/prohibited-activities': <HeroIcon name="block" />,
   'legal/terms-of-use': <HeroIcon name="gavel" />,
   'legal/privacy-policy': <HeroIcon name="lock" />,
