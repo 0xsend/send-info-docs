@@ -2275,3 +2275,28 @@ body { -webkit-font-smoothing: antialiased; }
 .toc-item a { color: var(--brand-grey); text-decoration: none; font-size: 14px; }
 .toc-item a:hover { color: var(--brand-ink); }
 .markdown h2 { margin-top: 48px; }
+
+/* ==========================================================================
+   Internal pages (Dec 2026): lead paragraph, facts card, link cards, lists
+   ========================================================================== */
+.markdown h1 + p { font-size: 21px; line-height: 1.5; color: var(--brand-grey); margin: 0 0 32px; max-width: 680px; }
+.markdown h2 { font-size: 28px; letter-spacing: -0.025em; margin: 56px 0 16px; }
+.markdown h3 { font-size: 19px; margin: 32px 0 8px; }
+.markdown p { font-size: 17px; line-height: 1.65; }
+.markdown p + p { margin-top: 14px; }
+.markdown ul { list-style: none; padding-left: 0; }
+.markdown ul > li { position: relative; padding-left: 22px; margin: 10px 0; line-height: 1.6; }
+.markdown ul > li::before { content: ""; position: absolute; left: 4px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: #C4C4C4; }
+
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #EFEFEF; border-radius: 24px; overflow: hidden; box-shadow: var(--brand-card-shadow); margin: 8px 0 8px; }
+.facts-item { background: #FFFFFF; padding: 18px 20px; }
+.facts dt { font-size: 13px; font-weight: 500; color: var(--brand-grey); margin: 0 0 6px; }
+.facts dd { font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--brand-ink); margin: 0; }
+
+.link-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 8px; }
+.link-card { position: relative; display: flex; flex-direction: column; gap: 4px; background: #FFFFFF; border-radius: 22px; padding: 18px 44px 18px 20px; box-shadow: var(--brand-card-shadow); text-decoration: none !important; transition: transform .15s ease, box-shadow .15s ease; }
+.link-card:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.09); }
+.link-card-title { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--brand-ink); }
+.link-card-desc { font-size: 14px; color: var(--brand-grey); line-height: 1.4; }
+.link-card-arrow { position: absolute; top: 16px; right: 18px; color: var(--brand-grey); font-size: 15px; }
+@media (max-width: 720px) { .facts, .link-cards { grid-template-columns: 1fr; } }

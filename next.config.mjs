@@ -49,6 +49,31 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/docs/features/:path*',
+        destination: '/docs/send-mobile-apps/overview',
+        permanent: true,
+      },
+      {
+        source: '/docs/features',
+        destination: '/docs/send-mobile-apps/overview',
+        permanent: true,
+      },
+      {
+        source: '/docs/send-mobile-apps/features',
+        destination: '/docs/send-mobile-apps/overview',
+        permanent: true,
+      },
+      {
+        source: '/docs/welcome/problem-statement',
+        destination: '/docs/welcome/send-overview',
+        permanent: true,
+      },
+      {
+        source: '/docs/welcome/mission-vision-values',
+        destination: '/docs/welcome/send-overview',
+        permanent: true,
+      },
+      {
         source: '/docs/legal/licenses',
         destination: '/docs/legal/disclaimer',
         permanent: true,
