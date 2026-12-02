@@ -228,20 +228,20 @@ function RevenueChart() {
         return (
           <g key={d.date} onMouseEnter={() => setHovered(i)} onMouseLeave={() => setHovered(null)} style={{ cursor: 'pointer' }}>
             <rect x={x} y={pad.top} width={barW} height={ih} fill="transparent" />
-            <rect x={x} y={pad.top + ih - stH} width={barW} height={stH} fill="#122023" rx="0" opacity={dim ? 0.2 : 1} />
-            <rect x={x} y={pad.top + ih - stH - trH} width={barW} height={trH} fill="#1a8a2e" opacity={dim ? 0.2 : 1} />
-            <rect x={x} y={pad.top + ih - stH - trH - txH} width={barW} height={txH} fill="#2aaa3e" rx="2" opacity={dim ? 0.2 : 1} />
+            <rect x={x} y={pad.top + ih - stH} width={barW} height={stH} fill="#1A1A1A" rx="0" opacity={dim ? 0.2 : 1} />
+            <rect x={x} y={pad.top + ih - stH - trH} width={barW} height={trH} fill="#33C940" opacity={dim ? 0.2 : 1} />
+            <rect x={x} y={pad.top + ih - stH - trH - txH} width={barW} height={txH} fill="#A6A6A6" rx="2" opacity={dim ? 0.2 : 1} />
 
             {isHov && (
               <g>
-                <rect x={Math.min(x + barW / 2 - 40, w - 100)} y={pad.top + ih - totalH - 36} width="80" height="26" rx="6" fill="#122023" />
+                <rect x={Math.min(x + barW / 2 - 40, w - 100)} y={pad.top + ih - totalH - 36} width="80" height="26" rx="6" fill="#1A1A1A" />
                 <text x={Math.min(x + barW / 2, w - 60)} y={pad.top + ih - totalH - 19} textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFF" fontFamily='"DM Mono", monospace'>
                   {fmt(d.total)}
                 </text>
               </g>
             )}
 
-            <text x={x + barW / 2} y={h - 8} textAnchor="middle" fontSize="9" fill={isHov ? '#122023' : '#999'} fontWeight={isHov ? 700 : 400} fontFamily='"DM Mono", monospace'>
+            <text x={x + barW / 2} y={h - 8} textAnchor="middle" fontSize="9" fill={isHov ? '#1A1A1A' : '#999'} fontWeight={isHov ? 700 : 400} fontFamily='"DM Mono", monospace'>
               {monthNames[parseInt(month) - 1]}
             </text>
           </g>
@@ -254,9 +254,9 @@ function RevenueChart() {
 // ============ MAIN COMPONENT ============
 export default function Revenue() {
   const sources = [
-    { label: 'Sendtags', value: totalSendtags, color: '#122023' },
-    { label: 'Trades', value: totalTrades, color: '#1a8a2e' },
-    { label: 'Transactions', value: totalTransactions, color: '#2aaa3e' },
+    { label: 'Sendtags', value: totalSendtags, color: '#1A1A1A' },
+    { label: 'Trades', value: totalTrades, color: '#33C940' },
+    { label: 'Transactions', value: totalTransactions, color: '#A6A6A6' },
   ];
 
   return (
@@ -264,8 +264,8 @@ export default function Revenue() {
 
       {/* ── LAST UPDATED ── */}
       <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 8 }}>
-        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#1a8a2e' }} />
-        <span style={{ fontFamily: '"DM Mono", ui-monospace, monospace', fontSize: 11, color: '#6b7c7f', letterSpacing: '0.02em' }}>
+        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#33C940' }} />
+        <span style={{ fontFamily: '"DM Mono", ui-monospace, monospace', fontSize: 11, color: '#808080', letterSpacing: '0.02em' }}>
           Last updated {lastUpdated}
         </span>
       </div>
@@ -274,7 +274,7 @@ export default function Revenue() {
       <div className="bento-hero">
         {/* Grand total */}
         <div className="bento-hero-main bento-hero-cell-large" style={{
-          background: 'linear-gradient(145deg, #122023 0%, #1a3a3f 60%, #1e4a4f 100%)',
+          background: '#1A1A1A',
           padding: '44px 36px',
           display: 'flex',
           flexDirection: 'column',
@@ -285,7 +285,7 @@ export default function Revenue() {
             <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '3px', textTransform: 'uppercase', color: '#40FB50', marginBottom: '6px' }}>
               Total Revenue
             </div>
-            <div style={{ fontSize: '13px', color: '#6b7c7f', lineHeight: 1.6 }}>
+            <div style={{ fontSize: '13px', color: '#808080', lineHeight: 1.6 }}>
               All sources · {sendAppRevenue.length} months tracked
             </div>
           </div>
@@ -295,20 +295,20 @@ export default function Revenue() {
         </div>
 
         {/* Send */}
-        <div style={{ background: '#171f22', padding: '24px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#4a5c5f' }}>Send</div>
+        <div style={{ background: '#1A1A1A', padding: '24px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#4D4D4D' }}>Send</div>
           <div>
             <div style={{ fontFamily: '"DM Mono", monospace', fontSize: '26px', fontWeight: 700, color: '#FFF', letterSpacing: '-1px' }}>{fmt(totalSendAppRevenue)}</div>
-            <div style={{ fontSize: '11px', color: '#4a5c5f', marginTop: '4px' }}>Sendtags · Trades · Transactions</div>
+            <div style={{ fontSize: '11px', color: '#4D4D4D', marginTop: '4px' }}>Sendtags · Trades · Transactions</div>
           </div>
         </div>
 
         {/* Stablecoin */}
-        <div style={{ background: '#171f22', padding: '24px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#4a5c5f' }}>Stablecoin Revenue</div>
+        <div style={{ background: '#1A1A1A', padding: '24px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#4D4D4D' }}>Stablecoin Revenue</div>
           <div>
             <div style={{ fontFamily: '"DM Mono", monospace', fontSize: '26px', fontWeight: 700, color: '#FFF', letterSpacing: '-1px' }}>{fmt(totalCusdRevenue)}</div>
-            <div style={{ fontSize: '11px', color: '#4a5c5f', marginTop: '4px' }}>via DeFi vaults · monthly</div>
+            <div style={{ fontSize: '11px', color: '#4D4D4D', marginTop: '4px' }}>via DeFi vaults · monthly</div>
           </div>
         </div>
       </div>
@@ -316,7 +316,7 @@ export default function Revenue() {
       {/* ── CHART + BREAKDOWN ── */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: '16px' }}>
         {/* Chart */}
-        <div style={{ background: '#FFF', borderRadius: '12px', padding: '24px 28px', border: '1px solid #E0E0E0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+        <div style={{ background: '#FFF', borderRadius: '20px', padding: '24px 28px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
           <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#999', marginBottom: '16px' }}>
             Monthly Trend
           </div>
@@ -333,7 +333,7 @@ export default function Revenue() {
         </div>
 
         {/* Source breakdown */}
-        <div style={{ background: '#FFF', borderRadius: '12px', padding: '24px', border: '1px solid #E0E0E0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+        <div style={{ background: '#FFF', borderRadius: '20px', padding: '24px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
           <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#999', marginBottom: '20px' }}>
             By Source
           </div>
@@ -348,11 +348,11 @@ export default function Revenue() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '2px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <div style={{ width: '8px', height: '8px', borderRadius: '2px', background: s.color }} />
-                  <span style={{ fontSize: '13px', fontWeight: 600, color: '#122023' }}>{s.label}</span>
+                  <span style={{ fontSize: '13px', fontWeight: 600, color: '#1A1A1A' }}>{s.label}</span>
                 </div>
                 <span style={{ fontSize: '11px', color: '#aaa' }}>{pct(s.value, totalSendAppRevenue)}</span>
               </div>
-              <div style={{ fontFamily: '"DM Mono", monospace', fontSize: '16px', fontWeight: 600, color: '#122023', paddingLeft: '16px' }}>
+              <div style={{ fontFamily: '"DM Mono", monospace', fontSize: '16px', fontWeight: 600, color: '#1A1A1A', paddingLeft: '16px' }}>
                 {fmt(s.value)}
               </div>
             </div>
@@ -361,9 +361,9 @@ export default function Revenue() {
       </div>
 
       {/* ── SEND REVENUE TABLE ── */}
-      <div style={{ background: '#FFF', borderRadius: '12px', border: '1px solid #E0E0E0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #E0E0E0' }}>
-          <div style={{ fontSize: '15px', fontWeight: 600, color: '#122023' }}>Send Revenue History</div>
+      <div style={{ background: '#FFF', borderRadius: '20px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
+        <div style={{ padding: '20px 24px', borderBottom: '1px solid #EDEDED' }}>
+          <div style={{ fontSize: '15px', fontWeight: 600, color: '#1A1A1A' }}>Send Revenue History</div>
           <div style={{ fontSize: '12px', color: '#888', marginTop: '2px' }}>Sendtag and transaction revenue tracked through 9/2026; trades only from 10/2026</div>
         </div>
         <div style={{ overflowX: 'auto' }}>
@@ -379,7 +379,7 @@ export default function Revenue() {
                     color: '#999',
                     textTransform: 'uppercase',
                     letterSpacing: '1px',
-                    borderBottom: '2px solid #E0E0E0',
+                    borderBottom: '2px solid #EDEDED',
                     fontFamily: '"DM Mono", monospace',
                   }}>
                     {h}
@@ -388,7 +388,7 @@ export default function Revenue() {
               </tr>
             </thead>
             <tbody>
-              <tr style={{ background: '#122023' }}>
+              <tr style={{ background: '#1A1A1A' }}>
                 <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 700, color: '#40FB50', fontFamily: '"DM Mono", monospace' }}>TOTAL</td>
                 <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 600, color: '#FFF', fontFamily: '"DM Mono", monospace' }}>{fmt(totalSendtags)}</td>
                 <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 600, color: '#FFF', fontFamily: '"DM Mono", monospace' }}>{fmt(totalTrades)}</td>
@@ -397,7 +397,7 @@ export default function Revenue() {
               </tr>
               {sendAppRevenue.map((row) => (
                 <tr key={row.date}>
-                  <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 600, color: '#122023', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>
+                  <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 600, color: '#1A1A1A', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>
                     {row.date}
                   </td>
                   {[row.sendtags, row.trades, row.transactions].map((item, ci) => (
@@ -407,7 +407,7 @@ export default function Revenue() {
                           href={`https://basescan.org/tx/${item.tx}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          style={{ color: '#122023', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', fontFamily: '"DM Mono", monospace' }}
+                          style={{ color: '#1A1A1A', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', fontFamily: '"DM Mono", monospace' }}
                         >
                           {fmt(item.amount)}
                           <ExtLink />
@@ -417,7 +417,7 @@ export default function Revenue() {
                       )}
                     </td>
                   ))}
-                  <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 700, color: '#122023', textAlign: 'right', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>
+                  <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 700, color: '#1A1A1A', textAlign: 'right', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>
                     {fmt(row.total)}
                   </td>
                 </tr>
@@ -428,9 +428,9 @@ export default function Revenue() {
       </div>
 
       {/* ── STABLECOIN TABLE ── */}
-      <div style={{ background: '#FFF', borderRadius: '12px', border: '1px solid #E0E0E0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #E0E0E0' }}>
-          <div style={{ fontSize: '15px', fontWeight: 600, color: '#122023' }}>Stablecoin Revenue History</div>
+      <div style={{ background: '#FFF', borderRadius: '20px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
+        <div style={{ padding: '20px 24px', borderBottom: '1px solid #EDEDED' }}>
+          <div style={{ fontSize: '15px', fontWeight: 600, color: '#1A1A1A' }}>Stablecoin Revenue History</div>
           <div style={{ fontSize: '12px', color: '#888', marginTop: '2px' }}>via DeFi vaults</div>
         </div>
         <div style={{ overflowX: 'auto' }}>
@@ -446,7 +446,7 @@ export default function Revenue() {
                     color: '#999',
                     textTransform: 'uppercase',
                     letterSpacing: '1px',
-                    borderBottom: '2px solid #E0E0E0',
+                    borderBottom: '2px solid #EDEDED',
                     fontFamily: '"DM Mono", monospace',
                   }}>
                     {h}
@@ -455,7 +455,7 @@ export default function Revenue() {
               </tr>
             </thead>
             <tbody>
-              <tr style={{ background: '#122023' }}>
+              <tr style={{ background: '#1A1A1A' }}>
                 <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 700, color: '#40FB50', fontFamily: '"DM Mono", monospace' }}>TOTAL</td>
                 <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 600, color: '#FFF', fontFamily: '"DM Mono", monospace' }}>{fmt(totalCusdRevenue)}</td>
                 <td style={{ padding: '14px 16px', fontSize: '13px', fontWeight: 700, color: '#40FB50', textAlign: 'right', fontFamily: '"DM Mono", monospace' }}>{fmt(totalCusdRevenue)}</td>
@@ -464,8 +464,8 @@ export default function Revenue() {
                 const runningTotal = totalCusdRevenue - cusdRevenue.slice(0, i).reduce((sum, r) => sum + r.total, 0);
                 return (
                   <tr key={row.date}>
-                    <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 600, color: '#122023', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>{row.date}</td>
-                    <td style={{ padding: '12px 16px', fontSize: '13px', color: '#122023', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>{fmt(row.yield)}</td>
+                    <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 600, color: '#1A1A1A', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>{row.date}</td>
+                    <td style={{ padding: '12px 16px', fontSize: '13px', color: '#1A1A1A', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>{fmt(row.yield)}</td>
                     <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 600, color: '#888', textAlign: 'right', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>{fmt(runningTotal)}</td>
                   </tr>
                 );

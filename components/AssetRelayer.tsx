@@ -1,8 +1,8 @@
 'use client';
 
 const MONO = '"DM Mono", monospace';
-const LABEL: React.CSSProperties = { fontSize: '10px', fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#6b7c7f' };
-const CARD: React.CSSProperties = { background: '#FFF', borderRadius: '12px', border: '1px solid #E0E0E0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' };
+const LABEL: React.CSSProperties = { fontSize: '10px', fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#808080' };
+const CARD: React.CSSProperties = { background: '#FFF', borderRadius: '20px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' };
 
 const SEND_APP_URL = 'https://send.cantonwallet.com';
 
@@ -52,9 +52,9 @@ export default function AssetRelayer() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
       {/* ── HERO ── */}
-      <div style={{ borderRadius: '14px', overflow: 'hidden' }}>
+      <div style={{ borderRadius: '20px', overflow: 'hidden' }}>
         <div style={{
-          background: 'linear-gradient(145deg, #0c1416 0%, #122023 35%, #1a3a3f 75%, #1e4a4f 100%)',
+          background: '#1A1A1A',
           padding: '44px 36px 40px',
           position: 'relative',
           overflow: 'hidden',
@@ -72,7 +72,7 @@ export default function AssetRelayer() {
             <div style={{ fontSize: '32px', fontWeight: 700, color: '#FFF', lineHeight: 1.15, letterSpacing: '-1px', marginBottom: '14px' }}>
               Move assets between Base and Canton.
             </div>
-            <div style={{ fontSize: '15px', color: '#9aaaad', lineHeight: 1.6, marginBottom: '24px', maxWidth: '520px' }}>
+            <div style={{ fontSize: '15px', color: '#A6A6A6', lineHeight: 1.6, marginBottom: '24px', maxWidth: '520px' }}>
               Bidirectional bridge for SEND, USDC, cbBTC, and frxUSD. Sub-three-minute confirmations. Built on Circle's xReserve framework and Send Safe.
             </div>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -82,7 +82,7 @@ export default function AssetRelayer() {
                 rel="noopener noreferrer"
                 style={{
                   background: '#40FB50',
-                  color: '#0c1416',
+                  color: '#1A1A1A',
                   fontWeight: 700,
                   fontSize: '14px',
                   padding: '12px 22px',
@@ -118,26 +118,26 @@ export default function AssetRelayer() {
 
         {/* Three identity tiles */}
         <div className="responsive-3col-tight">
-          <div style={{ background: '#171f22', padding: '22px 26px' }}>
-            <div style={{ ...LABEL, color: '#4a5c5f' }}>Networks</div>
+          <div style={{ background: '#1A1A1A', padding: '22px 26px' }}>
+            <div style={{ ...LABEL, color: '#4D4D4D' }}>Networks</div>
             <div style={{ fontFamily: MONO, fontSize: '20px', fontWeight: 700, color: '#FFF', letterSpacing: '-0.3px', marginTop: '8px' }}>
               Base ↔ Canton
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>Bidirectional · ERC-20 to CIP-56</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>Bidirectional · ERC-20 to CIP-56</div>
           </div>
-          <div style={{ background: '#171f22', padding: '22px 26px' }}>
-            <div style={{ ...LABEL, color: '#4a5c5f' }}>Bridge Time</div>
+          <div style={{ background: '#1A1A1A', padding: '22px 26px' }}>
+            <div style={{ ...LABEL, color: '#4D4D4D' }}>Bridge Time</div>
             <div style={{ fontFamily: MONO, fontSize: '20px', fontWeight: 700, color: '#FFF', letterSpacing: '-0.3px', marginTop: '8px' }}>
               &lt; 3 min
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>Lock to mint confirmation</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>Lock to mint confirmation</div>
           </div>
-          <div style={{ background: '#171f22', padding: '22px 26px' }}>
-            <div style={{ ...LABEL, color: '#4a5c5f' }}>Assets</div>
+          <div style={{ background: '#1A1A1A', padding: '22px 26px' }}>
+            <div style={{ ...LABEL, color: '#4D4D4D' }}>Assets</div>
             <div style={{ fontFamily: MONO, fontSize: '20px', fontWeight: 700, color: '#40FB50', letterSpacing: '-0.3px', marginTop: '8px' }}>
               4 supported
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>SEND · USDC · cbBTC · frxUSD</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>SEND · USDC · cbBTC · frxUSD</div>
           </div>
         </div>
       </div>
@@ -149,7 +149,7 @@ export default function AssetRelayer() {
             <div style={{ fontFamily: MONO, fontSize: '28px', fontWeight: 800, color: '#e8eaeb', position: 'absolute', top: '14px', right: '18px', lineHeight: 1 }}>
               {step.num}
             </div>
-            <div style={{ fontSize: '15px', fontWeight: 700, color: '#122023', marginBottom: '8px' }}>{step.title}</div>
+            <div style={{ fontSize: '15px', fontWeight: 700, color: '#1A1A1A', marginBottom: '8px' }}>{step.title}</div>
             <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.55, maxWidth: '240px' }}>{step.desc}</div>
           </div>
         ))}
@@ -159,7 +159,7 @@ export default function AssetRelayer() {
       <div className="responsive-2col">
         {/* Features */}
         <div style={CARD}>
-          <div style={{ background: 'linear-gradient(145deg, #122023 0%, #1a3a3f 100%)', padding: '24px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px' }}>
             <div style={{ ...LABEL, color: '#40FB50', marginBottom: '10px' }}>Core Features</div>
             <div style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', lineHeight: 1.4 }}>
               Built for retail. Hardened for institutions.
@@ -172,7 +172,7 @@ export default function AssetRelayer() {
                 borderTop: i === 0 ? 'none' : '1px solid #f0f0f0',
                 alignItems: 'baseline',
               }}>
-                <div style={{ fontSize: '12px', fontWeight: 600, color: '#122023', width: '140px', flexShrink: 0 }}>{f.label}</div>
+                <div style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', width: '140px', flexShrink: 0 }}>{f.label}</div>
                 <div style={{ fontSize: '12px', color: '#888', lineHeight: 1.5 }}>{f.detail}</div>
               </div>
             ))}
@@ -181,7 +181,7 @@ export default function AssetRelayer() {
 
         {/* Supported assets */}
         <div style={CARD}>
-          <div style={{ background: 'linear-gradient(145deg, #122023 0%, #1a3a3f 100%)', padding: '24px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px' }}>
             <div style={{ ...LABEL, color: '#40FB50', marginBottom: '10px' }}>Supported Assets</div>
             <div style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', lineHeight: 1.4 }}>
               Four assets at launch. More coming.
@@ -193,13 +193,13 @@ export default function AssetRelayer() {
                 padding: '14px 0',
                 borderTop: i === 0 ? 'none' : '1px solid #f0f0f0',
               }}>
-                <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#1a8a2e', marginBottom: '6px' }}>
+                <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#33C940', marginBottom: '6px' }}>
                   {a.tag}
                 </div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '4px' }}>
-                  <span style={{ fontFamily: MONO, fontSize: '14px', fontWeight: 700, color: '#122023' }}>{a.name}</span>
+                  <span style={{ fontFamily: MONO, fontSize: '14px', fontWeight: 700, color: '#1A1A1A' }}>{a.name}</span>
                   <span style={{ color: '#bbb', fontSize: '12px' }}>→</span>
-                  <span style={{ fontFamily: MONO, fontSize: '14px', fontWeight: 700, color: '#1a8a2e' }}>{a.wrapped}</span>
+                  <span style={{ fontFamily: MONO, fontSize: '14px', fontWeight: 700, color: '#33C940' }}>{a.wrapped}</span>
                 </div>
                 <div style={{ fontSize: '12px', color: '#888', lineHeight: 1.5 }}>{a.desc}</div>
               </div>
@@ -210,12 +210,12 @@ export default function AssetRelayer() {
 
       {/* ── SECURITY ── */}
       <div style={{ ...CARD, overflow: 'hidden' }}>
-        <div style={{ background: 'linear-gradient(145deg, #0c1416 0%, #122023 50%, #1a3a3f 100%)', padding: '26px 32px' }}>
+        <div style={{ background: '#1A1A1A', padding: '26px 32px' }}>
           <div style={{ ...LABEL, color: '#40FB50', marginBottom: '8px' }}>Security Model</div>
           <div style={{ fontSize: '22px', fontWeight: 700, color: '#FFF', lineHeight: 1.3, marginBottom: '8px' }}>
             Multisig quorum. No single point of failure.
           </div>
-          <div style={{ fontSize: '14px', color: '#9aaaad', lineHeight: 1.55, maxWidth: '600px' }}>
+          <div style={{ fontSize: '14px', color: '#A6A6A6', lineHeight: 1.55, maxWidth: '600px' }}>
             Reserve contracts on Base are built on Circle's xReserve framework. Canton-side authorization uses Send Safe with native DAML signature primitives.
           </div>
         </div>
@@ -229,9 +229,9 @@ export default function AssetRelayer() {
               { label: 'Onboarding', value: 'Opsec checklist + attestation required' },
               { label: 'Issuance registry', value: 'Digital Assets Utility Registry' },
             ].map((item) => (
-              <div key={item.label} style={{ background: '#fafafa', borderRadius: '8px', padding: '12px 14px', borderLeft: '3px solid #1a8a2e' }}>
+              <div key={item.label} style={{ background: '#fafafa', borderRadius: '8px', padding: '12px 14px', borderLeft: '3px solid #33C940' }}>
                 <div style={{ ...LABEL, fontSize: '9px', color: '#999', marginBottom: '4px' }}>{item.label}</div>
-                <div style={{ fontSize: '12px', fontWeight: 600, color: '#122023', lineHeight: 1.4 }}>{item.value}</div>
+                <div style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', lineHeight: 1.4 }}>{item.value}</div>
               </div>
             ))}
           </div>
@@ -241,20 +241,20 @@ export default function AssetRelayer() {
       {/* ── WHERE TO USE ── */}
       <div className="responsive-2col">
         <div style={{ ...CARD, padding: '24px' }}>
-          <div style={{ ...LABEL, color: '#1a8a2e', marginBottom: '10px' }}>Send</div>
-          <div style={{ fontSize: '16px', fontWeight: 700, color: '#122023', marginBottom: '8px' }}>
+          <div style={{ ...LABEL, color: '#33C940', marginBottom: '10px' }}>Send</div>
+          <div style={{ fontSize: '16px', fontWeight: 700, color: '#1A1A1A', marginBottom: '8px' }}>
             Dedicated bridge page
           </div>
           <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.6, marginBottom: '14px' }}>
             Available on web and mobile within Send on Canton. Bridge from Base, hold, transfer, and trade in one place.
           </div>
-          <a href={SEND_APP_URL} target="_blank" rel="noopener noreferrer" style={{ fontSize: '12px', fontWeight: 600, color: '#1a8a2e', textDecoration: 'none' }}>
+          <a href={SEND_APP_URL} target="_blank" rel="noopener noreferrer" style={{ fontSize: '12px', fontWeight: 600, color: '#33C940', textDecoration: 'none' }}>
             send.cantonwallet.com →
           </a>
         </div>
         <div style={{ ...CARD, padding: '24px' }}>
-          <div style={{ ...LABEL, color: '#1a8a2e', marginBottom: '10px' }}>Standalone Bridge</div>
-          <div style={{ fontSize: '16px', fontWeight: 700, color: '#122023', marginBottom: '8px' }}>
+          <div style={{ ...LABEL, color: '#33C940', marginBottom: '10px' }}>Standalone Bridge</div>
+          <div style={{ fontSize: '16px', fontWeight: 700, color: '#1A1A1A', marginBottom: '8px' }}>
             No Send account required
           </div>
           <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.6 }}>

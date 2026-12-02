@@ -104,21 +104,20 @@ export default function DocsLayout({ children, treeData, headings = [] }) {
   const effectiveSectionItems = (treeData && effectiveSection && treeData[effectiveSection]) ? treeData[effectiveSection] : [];
   const sectionLandingPath = section ? `/docs/${section}` : null;
   const shouldShowHero = isRoot || isSectionLanding;
-  const heroConfigMap = {
-    root: { image: '/img/yourprivateneobank.png', aria: 'Your private neobank - Send' },
-    welcome: { image: '/img/privatebydefault.png', aria: 'Private by default - Send Foundation' },
-    'send-token': { image: '/img/send-token-banner.png', aria: 'Send Token documentation banner' },
-    'send-mobile-apps': { image: '/img/globalbynature.png', aria: 'Global by nature - Send' },
-    'send-safe': { image: '/img/theprivacyfirstwallet.png', aria: 'The privacy first wallet - Send Safe' },
-    'send-connect': { image: '/img/theprivacyfirstwallet.png', aria: 'Send Connect - Browser wallet for Canton dApps' },
-    'pool-party': { image: '/img/pool_party_banner.jpeg', aria: 'Pool Party - Confidential AMM on Canton' },
-    'asset-relayer': { image: '/img/asset_relayer_banner.png', aria: 'Asset Relayer - Bridge between Base and Canton' },
-    'cusd-stablecoin': { image: '/img/cusd-banner.png', aria: 'CUSD stablecoin overview banner' },
-    finance: { image: '/img/futurecash.png', aria: 'Future cash - Finance' },
-    miscellaneous: { image: '/img/thefutureofmoney.png', aria: 'The future of money - Miscellaneous' },
-    legal: { image: '/img/stayingtransparent.png', aria: 'Staying transparent - Legal' }
+  // Short plain line under each section's hero title (brand look: no baked-in banner text).
+  const heroSubMap = {
+    welcome: 'The foundation behind Send.',
+    'send-token': 'SEND, the token behind the Send network.',
+    'send-mobile-apps': 'The Send app: move it, track it, save it, invest it.',
+    'send-safe': 'A multisig wallet on Canton.',
+    'send-connect': 'A browser wallet for Canton apps.',
+    'pool-party': 'An AMM on Canton.',
+    'asset-relayer': 'The bridge between Base and Canton.',
+    'cusd-stablecoin': 'CUSD, a dollar stablecoin on Canton.',
+    finance: 'Revenue, business models and funding.',
+    miscellaneous: 'Roadmap, brand links and assets.',
+    legal: 'Terms, privacy and disclosures.'
   };
-  const heroConfig = isRoot ? heroConfigMap.root : (heroConfigMap[effectiveSection] || { image: '/img/globalwallet.png', aria: `${sectionLabel} hero` });
 
   const heroCards = useMemo(() => {
     if (!shouldShowHero) return [];
@@ -178,10 +177,11 @@ export default function DocsLayout({ children, treeData, headings = [] }) {
           </div>
           {shouldShowHero && (
             <>
-              <div className="welcome-header">
-                <div className="welcome-title">{sectionLabel}</div>
-              </div>
-              <WelcomeHero backgroundImage={heroConfig.image} ariaLabel={heroConfig.aria} />
+              {isRoot ? (
+                <WelcomeHero />
+              ) : (
+                <WelcomeHero title={sectionLabel} sub={heroSubMap[effectiveSection]} photos={false} />
+              )}
               {heroCards.length > 0 && (
                 <div className={`navigation-grid ${isRoot ? 'grid-2-col' : 'grid-3-col'}`}>
                   {heroCards.map((card) => (

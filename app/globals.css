@@ -1,10 +1,15 @@
-/* Fonts (DM Sans + DM Mono) are loaded via next/font in app/layout.jsx for self-hosting */
+/* Send Sans (brand font, public/fonts). The legacy "DM Sans" and "DM Mono"
+   names used across components resolve to Send Sans too; code blocks use a
+   system monospace stack instead. */
+@font-face { font-family: "Send Sans"; src: url("/fonts/SendSans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("/fonts/SendSans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("/fonts/SendSans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 /* Light Theme Design System Variables from Figma */
 :root {
   --Content-Light: #FFF;
   --Content-Tertiary: #666;
-  --Typography-Family-Sans: "DM Sans", -apple-system, Roboto, Helvetica, sans-serif;
+  --Typography-Family-Sans: "Send Sans", -apple-system, Roboto, Helvetica, sans-serif;
   --Text-Body-Regular---Line-height: 28px;
   --Corner-Radius-S: 8px;
   --light-light_color3: #E6E6E6;
@@ -1322,7 +1327,7 @@ body {
 }
 
 .markdown code {
-  font-family: 'DM Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   background: rgba(18, 32, 35, 0.05);
   padding: 0 4px;
   border-radius: 4px;
@@ -1337,7 +1342,7 @@ body {
 }
 
 .markdown pre {
-  font-family: 'DM Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   background: #F6F8FA;
   border: 1px solid var(--Border-Color);
   color: var(--Content-Primary);
@@ -1991,3 +1996,165 @@ body {
     font-size: 20px !important;
   }
 }
+
+/* ==========================================================================
+   Send brand layer (Dec 2026)
+   Light #F2F2F2 canvas, white rounded cards with soft shadows, ink #1A1A1A,
+   grey #808080, Send Sans, sentence case, SemiBold headlines with tight
+   tracking. Green only on the /s mark and real status. Everything above this
+   block is the previous design; these rules sit on top of it.
+   ========================================================================== */
+:root {
+  --Content-Primary: #1A1A1A;
+  --Content-Dark: #1A1A1A;
+  --Content-Tertiary: #808080;
+  --Text-Secondary: #808080;
+  --Background-Main: #F2F2F2;
+  --Border-Color: #E6E6E6;
+  --brand-ink: #1A1A1A;
+  --brand-body: #4D4D4D;
+  --brand-grey: #808080;
+  --brand-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+html, body, .docs-shell { background: #F2F2F2; color: var(--brand-ink); }
+body { -webkit-font-smoothing: antialiased; }
+
+/* No all-caps or wide-tracked labels anywhere, including inline styles in components. */
+[style*="uppercase"], .admonition-title, .sidebar-footer-title {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* Sidebar: a floating white card */
+.sidebar-panel {
+  top: 12px; left: 12px;
+  width: 296px; height: calc(100vh - 24px);
+  border-radius: 28px;
+  box-shadow: var(--brand-card-shadow);
+  padding: 28px 20px 28px;
+}
+.content-panel { width: calc(100% - 320px); margin-left: 320px; }
+.header-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.header-mark { width: 36px; height: 36px; border-radius: 10px; display: block; }
+.header-name { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--brand-ink); }
+.sidebar-search-button { background: #F2F2F2; border: none; border-radius: 999px; }
+.sidebar-section-link, .sidebar-link, .sidebar-section-title { color: var(--brand-ink); }
+.sidebar-section-header:hover, .sidebar-link:hover { background: #F2F2F2; border-radius: 12px; }
+
+/* Main column */
+.main-content { padding: 40px 64px 96px; }
+.welcome-header { display: none; }
+
+/* Hero */
+.brand-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 560px) 1fr;
+  align-items: center;
+  gap: 24px;
+  min-height: 340px;
+  margin: 8px 0 28px;
+  padding: 24px 0;
+}
+.brand-hero--text {
+  display: block;
+  min-height: 0;
+  background: #FFFFFF;
+  border-radius: 32px;
+  box-shadow: var(--brand-card-shadow);
+  padding: 48px 48px 44px;
+}
+.brand-hero-copy { text-align: center; }
+.brand-hero--text .brand-hero-copy { text-align: left; }
+.brand-hero-title {
+  font-size: clamp(36px, 4.4vw, 60px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  color: var(--brand-ink);
+  margin: 0;
+}
+.brand-hero--text .brand-hero-title { font-size: clamp(32px, 3.6vw, 48px); }
+.brand-hero-sub { margin: 14px 0 0; font-size: 18px; line-height: 1.5; color: var(--brand-grey); }
+.brand-hero-photo {
+  height: 300px;
+  border-radius: 28px;
+  background-size: cover;
+  background-position: 50% 20%;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+}
+.brand-hero-photo--left { transform: rotate(-3deg); }
+.brand-hero-photo--right { transform: rotate(3deg); margin-top: 40px; }
+@media (max-width: 1100px) {
+  .brand-hero { grid-template-columns: 1fr; }
+  .brand-hero-photo { display: none; }
+}
+
+/* Cards */
+.nav-card, .apps-nav-card {
+  background: #FFFFFF;
+  border: none !important;
+  border-radius: 24px;
+  box-shadow: var(--brand-card-shadow);
+}
+.nav-card:hover, .apps-nav-card:hover { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08); }
+.nav-card-title, .apps-nav-card-title { font-weight: 600; letter-spacing: -0.01em; color: var(--brand-ink); }
+
+/* Breadcrumb */
+.breadcrumb-row { border-bottom: none; }
+.breadcrumb-link, .breadcrumb-separator, .breadcrumb-section, .breadcrumb-subsection { color: var(--brand-grey); }
+.breadcrumb-current { color: var(--brand-ink); }
+
+/* Article typography */
+.page-title, .markdown h1 {
+  font-family: "Send Sans", -apple-system, Helvetica, sans-serif;
+  font-size: clamp(34px, 3.4vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--brand-ink);
+}
+.markdown h2 { font-weight: 600; letter-spacing: -0.02em; color: var(--brand-ink); }
+.markdown h3 { font-weight: 600; letter-spacing: -0.01em; color: var(--brand-ink); }
+.markdown p, .markdown li { color: var(--brand-body); }
+.markdown a { color: var(--brand-ink); text-underline-offset: 3px; }
+.markdown strong { color: var(--brand-ink); }
+
+/* Tables written in Markdown (direct children of the article): white card,
+   no grid lines. Tables inside data components keep their own frame. */
+.markdown > table {
+  background: #FFFFFF;
+  border-radius: 20px;
+  box-shadow: var(--brand-card-shadow);
+  border: none;
+}
+.markdown > table thead th, .markdown > table td, .markdown > table th {
+  border: none !important;
+  padding: 12px 18px;
+}
+.markdown > table thead th { background: #FFFFFF; color: var(--brand-grey); font-weight: 500; }
+.markdown > table tbody tr { border-top: 1px solid #F0F0F0; background: transparent !important; }
+.markdown > table td { color: var(--brand-ink); }
+
+/* Active sidebar item: flat grey, no shadow */
+.sidebar-section-header.active,
+.sidebar-section.expanded .sidebar-section-header.active { box-shadow: none !important; background: #F2F2F2 !important; border-radius: 14px; }
+
+/* Callouts: white card, neutral */
+.admonition {
+  background: #FFFFFF;
+  border-left: none !important;
+  border-radius: 20px;
+  box-shadow: var(--brand-card-shadow);
+  padding: 18px 22px;
+}
+.admonition-title { font-weight: 600; color: var(--brand-ink); }
+.admonition-icon { background: #E6E6E6 !important; }
+
+/* Code keeps a monospace font */
+.markdown code { background: #EDEDED; border-radius: 6px; }
+.markdown pre { border-radius: 20px; }
+
+/* Search */
+.search-dialog { border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12); }

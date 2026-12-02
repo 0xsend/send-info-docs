@@ -1,8 +1,8 @@
 'use client';
 
 const MONO = '"DM Mono", monospace';
-const LABEL: React.CSSProperties = { fontSize: '10px', fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#6b7c7f' };
-const CARD: React.CSSProperties = { background: '#FFF', borderRadius: '12px', border: '1px solid #E0E0E0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' };
+const LABEL: React.CSSProperties = { fontSize: '10px', fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#808080' };
+const CARD: React.CSSProperties = { background: '#FFF', borderRadius: '20px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' };
 
 // Latest CUSD outstanding (from most recent Brale report)
 const cusdData = {
@@ -33,43 +33,43 @@ export default function CUSDOverview() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
       {/* ── HERO ── */}
-      <div style={{ borderRadius: '14px', overflow: 'hidden' }}>
+      <div style={{ borderRadius: '20px', overflow: 'hidden' }}>
         {/* Title bar */}
         <div style={{
-          background: 'linear-gradient(145deg, #122023 0%, #1a3a3f 60%, #1e4a4f 100%)',
+          background: '#1A1A1A',
           padding: '32px 36px',
         }}>
           <div style={{ ...LABEL, color: '#40FB50', letterSpacing: '3px', marginBottom: '6px' }}>CUSD Stablecoin</div>
           <div style={{ fontSize: '20px', fontWeight: 700, color: '#FFF', lineHeight: 1.3, marginBottom: '8px' }}>
             Privacy-first stablecoin for Canton Network
           </div>
-          <div style={{ fontSize: '13px', color: '#6b7c7f', lineHeight: 1.6, maxWidth: '480px' }}>
+          <div style={{ fontSize: '13px', color: '#808080', lineHeight: 1.6, maxWidth: '480px' }}>
             USD-backed, regulated by Brale, with confidential transfers by default. The native stable asset of the Canton ecosystem.
           </div>
         </div>
 
         {/* Live metrics */}
         <div className="responsive-3col-tight">
-          <div style={{ background: '#171f22', padding: '24px 28px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px 28px' }}>
             <div style={LABEL}>CUSD Outstanding</div>
             <div style={{ fontFamily: MONO, fontSize: '24px', fontWeight: 700, color: '#FFF', letterSpacing: '-0.5px', marginTop: '8px' }}>
               {fmt(cusdData.outstanding)}
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>as of {cusdData.asOf}</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>as of {cusdData.asOf}</div>
           </div>
-          <div style={{ background: '#171f22', padding: '24px 28px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px 28px' }}>
             <div style={LABEL}>Avg Daily</div>
             <div style={{ fontFamily: MONO, fontSize: '24px', fontWeight: 700, color: '#FFF', letterSpacing: '-0.5px', marginTop: '8px' }}>
               {fmt(cusdData.avgDaily)}
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>monthly average</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>monthly average</div>
           </div>
-          <div style={{ background: '#171f22', padding: '24px 28px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px 28px' }}>
             <div style={LABEL}>Latest Monthly Yield</div>
             <div style={{ fontFamily: MONO, fontSize: '24px', fontWeight: 700, color: '#40FB50', letterSpacing: '-0.5px', marginTop: '8px' }}>
               {fmt(cusdData.monthlyYield)}
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>directed to ecosystem fund</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>directed to ecosystem fund</div>
           </div>
         </div>
       </div>
@@ -85,7 +85,7 @@ export default function CUSDOverview() {
             <div style={{ fontFamily: MONO, fontSize: '28px', fontWeight: 800, color: '#e8eaeb', position: 'absolute', top: '14px', right: '18px', lineHeight: 1 }}>
               {step.num}
             </div>
-            <div style={{ fontSize: '15px', fontWeight: 700, color: '#122023', marginBottom: '8px' }}>{step.title}</div>
+            <div style={{ fontSize: '15px', fontWeight: 700, color: '#1A1A1A', marginBottom: '8px' }}>{step.title}</div>
             <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.5, maxWidth: '240px' }}>{step.desc}</div>
           </div>
         ))}
@@ -95,7 +95,7 @@ export default function CUSDOverview() {
       <div className="responsive-2col">
         {/* Features */}
         <div style={CARD}>
-          <div style={{ background: 'linear-gradient(145deg, #122023 0%, #1a3a3f 100%)', padding: '24px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px' }}>
             <div style={{ ...LABEL, color: '#40FB50', marginBottom: '10px' }}>Core Features</div>
             <div style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', lineHeight: 1.4 }}>
               Built for privacy and compliance
@@ -108,7 +108,7 @@ export default function CUSDOverview() {
                 borderTop: i === 0 ? 'none' : '1px solid #f0f0f0',
                 alignItems: 'baseline',
               }}>
-                <div style={{ fontSize: '12px', fontWeight: 600, color: '#122023', width: '140px', flexShrink: 0 }}>{f.label}</div>
+                <div style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', width: '140px', flexShrink: 0 }}>{f.label}</div>
                 <div style={{ fontSize: '12px', color: '#888', lineHeight: 1.5 }}>{f.detail}</div>
               </div>
             ))}
@@ -117,7 +117,7 @@ export default function CUSDOverview() {
 
         {/* Partnership */}
         <div style={CARD}>
-          <div style={{ background: 'linear-gradient(145deg, #122023 0%, #1a3a3f 100%)', padding: '24px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px' }}>
             <div style={{ ...LABEL, color: '#40FB50', marginBottom: '10px' }}>Partnership</div>
             <div style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', lineHeight: 1.4 }}>
               Send × Brale
@@ -125,13 +125,13 @@ export default function CUSDOverview() {
           </div>
           <div style={{ padding: '16px 24px' }}>
             <div style={{ padding: '14px 0', borderBottom: '1px solid #f0f0f0' }}>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#122023', marginBottom: '4px' }}>Send</div>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: '#1A1A1A', marginBottom: '4px' }}>Send</div>
               <div style={{ fontSize: '12px', color: '#888', lineHeight: 1.5 }}>
                 Product owner and distributor. Integrates CUSD across the Send ecosystem and drives adoption on Canton Network.
               </div>
             </div>
             <div style={{ padding: '14px 0' }}>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#122023', marginBottom: '4px' }}>Brale</div>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: '#1A1A1A', marginBottom: '4px' }}>Brale</div>
               <div style={{ fontSize: '12px', color: '#888', lineHeight: 1.5 }}>
                 Regulated issuer. Handles compliance, monitoring, mint/redeem, and reserve management. CUSD is backed 1:1 with USD-denominated reserves.
               </div>
@@ -141,11 +141,11 @@ export default function CUSDOverview() {
       </div>
 
       {/* ── ECOSYSTEM FUND CALLOUT ── */}
-      <div style={{ ...CARD, padding: '24px 28px', borderLeft: '4px solid #1a8a2e' }}>
+      <div style={{ ...CARD, padding: '24px 28px', borderLeft: '4px solid #33C940' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '20px', flexWrap: 'wrap' }}>
           <div style={{ flex: 1, minWidth: '240px' }}>
             <div style={{ ...LABEL, marginBottom: '8px' }}>CUSD Ecosystem Fund</div>
-            <div style={{ fontSize: '15px', fontWeight: 700, color: '#122023', marginBottom: '6px' }}>
+            <div style={{ fontSize: '15px', fontWeight: 700, color: '#1A1A1A', marginBottom: '6px' }}>
               Yield from CUSD funds Canton ecosystem growth
             </div>
             <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.6 }}>
@@ -153,7 +153,7 @@ export default function CUSDOverview() {
             </div>
           </div>
           <a href="/docs/cusd-stablecoin/buybacks" style={{
-            fontSize: '12px', fontWeight: 600, color: '#1a8a2e',
+            fontSize: '12px', fontWeight: 600, color: '#33C940',
             textDecoration: 'none', whiteSpace: 'nowrap',
             display: 'inline-flex', alignItems: 'center', gap: '4px',
           }}>
@@ -169,9 +169,9 @@ export default function CUSDOverview() {
           {integrations.map((item) => (
             <div key={item.name} style={{
               padding: '14px 16px', background: '#fafafa', borderRadius: '8px',
-              borderLeft: '3px solid #1a8a2e',
+              borderLeft: '3px solid #33C940',
             }}>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#122023', marginBottom: '4px' }}>{item.name}</div>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: '#1A1A1A', marginBottom: '4px' }}>{item.name}</div>
               <div style={{ fontSize: '12px', color: '#888', lineHeight: 1.5 }}>{item.desc}</div>
             </div>
           ))}
@@ -180,7 +180,7 @@ export default function CUSDOverview() {
 
       {/* ── DISCLAIMER ── */}
       <div style={{
-        background: '#fafafa', borderRadius: '12px', padding: '20px 24px',
+        background: '#fafafa', borderRadius: '20px', padding: '20px 24px',
         fontSize: '11px', color: '#999', lineHeight: 1.7,
       }}>
         CUSD is issued by Brale, a regulated issuer. CUSD is not legal tender and is not insured by the FDIC, SIPC, or any government agency. CUSD holders do not directly receive yield, interest, or distributions from reserve economics. CUSD availability may be restricted in certain jurisdictions. This page is for informational purposes only and does not constitute an offer to sell or the solicitation of an offer to buy any securities.
