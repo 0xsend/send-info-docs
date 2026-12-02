@@ -8,6 +8,8 @@ import SidebarNav from './SidebarNav';
 import WelcomeHero from './WelcomeHero';
 import { navigationCards } from './WelcomePage';
 import SiteHeader from './SiteHeader';
+import TopBar from './TopBar';
+import HomeLanding from './HomeLanding';
 
 const HeroIcon = ({ name }) => (
   <span className="material-symbols-outlined" style={{ fontSize: '28px', color: '#1C1B1F' }} aria-hidden="true">{name}</span>
@@ -175,13 +177,23 @@ export default function DocsLayout({ children, treeData, headings = [] }) {
               <span></span>
             </button>
           </div>
-          {shouldShowHero && (
+          <TopBar
+            crumbs={
+              isRoot
+                ? []
+                : isSectionLanding
+                  ? [{ label: sectionLabel }]
+                  : [
+                      { label: sectionLabel, href: sectionLandingPath },
+                      ...(isFeaturePage ? [{ label: 'Features', href: '/docs/features' }] : []),
+                      { label: currentPageTitle },
+                    ]
+            }
+          />
+          {isRoot && <HomeLanding />}
+          {shouldShowHero && !isRoot && (
             <>
-              {isRoot ? (
-                <WelcomeHero />
-              ) : (
-                <WelcomeHero title={sectionLabel} sub={heroSubMap[effectiveSection]} photos={false} />
-              )}
+              <WelcomeHero title={sectionLabel} sub={heroSubMap[effectiveSection]} photos={false} />
               {heroCards.length > 0 && (
                 <div className={`navigation-grid ${isRoot ? 'grid-2-col' : 'grid-3-col'}`}>
                   {heroCards.map((card) => (
@@ -212,37 +224,13 @@ export default function DocsLayout({ children, treeData, headings = [] }) {
             </>
           )}
           {!shouldShowHero && (
-            <>
-              <div className="breadcrumb-row">
-                {sectionLandingPath ? (
-                  <Link
-                    href={sectionLandingPath}
-                    className="breadcrumb-link breadcrumb-section"
-                  >
-                    {sectionLabel}
-                  </Link>
-                ) : (
-                  <span className="breadcrumb-link breadcrumb-section">{sectionLabel}</span>
-                )}
-                {isFeaturePage && (
-                  <>
-                    <span className="breadcrumb-separator">&gt;</span>
-                    <span className="breadcrumb-subsection">Features</span>
-                  </>
-                )}
-                <span className="breadcrumb-separator">&gt;</span>
-                <span className="breadcrumb-current">{currentPageTitle}</span>
-              </div>
-              <div className="divider"></div>
-            </>
-          )}
-          {!shouldShowHero && (
             <div className={`article-layout${headings.length ? ' has-toc' : ''}`}>
               <div className="article-container">
                 {children}
               </div>
               {headings.length > 0 && (
                 <aside className="article-toc" aria-label="On this page">
+                  <div className="toc-label">On this page</div>
                   <ul className="toc-list">
                     {headings.map((heading) => (
                       <li
