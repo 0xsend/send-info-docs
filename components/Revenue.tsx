@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { DataTable, Split, Stats } from './mdx/Blocks.jsx';
 
 // ============ REVENUE DATA ============
 // Bump on every data update; shown at the top of the page (same as Token Emissions).
@@ -179,13 +180,6 @@ const fmt = (n: number) => `$${n.toLocaleString(undefined, { minimumFractionDigi
 const fmtK = (n: number) => n >= 1000 ? `$${(n / 1000).toFixed(0)}k` : fmt(n);
 const pct = (n: number, total: number) => `${((n / total) * 100).toFixed(1)}%`;
 
-// ============ LINK ICON ============
-const ExtLink = () => (
-  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" style={{ flexShrink: 0 }}>
-    <path d="M3 9L9 3M9 3H5M9 3V7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
 // ============ REVENUE CHART ============
 function RevenueChart() {
   const [hovered, setHovered] = useState<number | null>(null);
@@ -193,7 +187,7 @@ function RevenueChart() {
   const maxTotal = Math.max(...chartData.map(d => d.total));
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-  const w = 580, h = 200;
+  const w = 720, h = 240;
   const pad = { top: 24, right: 16, bottom: 32, left: 48 };
   const iw = w - pad.left - pad.right;
   const ih = h - pad.top - pad.bottom;
@@ -207,7 +201,7 @@ function RevenueChart() {
           <g key={i}>
             <line x1={pad.left} y1={y} x2={w - pad.right} y2={y} stroke={ratio === 0 ? '#ddd' : '#f0f0f0'} />
             {ratio > 0 && (
-              <text x={pad.left - 6} y={y + 3} textAnchor="end" fontSize="9" fill="#999" fontFamily='"DM Mono", monospace'>
+              <text x={pad.left - 6} y={y + 3} textAnchor="end" fontSize="12" fill="#808080" fontFamily='"Send Sans", system-ui, sans-serif'>
                 {fmtK(maxTotal * ratio)}
               </text>
             )}
@@ -235,13 +229,13 @@ function RevenueChart() {
             {isHov && (
               <g>
                 <rect x={Math.min(x + barW / 2 - 40, w - 100)} y={pad.top + ih - totalH - 36} width="80" height="26" rx="6" fill="#1A1A1A" />
-                <text x={Math.min(x + barW / 2, w - 60)} y={pad.top + ih - totalH - 19} textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFF" fontFamily='"DM Mono", monospace'>
+                <text x={Math.min(x + barW / 2, w - 60)} y={pad.top + ih - totalH - 19} textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFF" fontFamily='"Send Sans", system-ui, sans-serif'>
                   {fmt(d.total)}
                 </text>
               </g>
             )}
 
-            <text x={x + barW / 2} y={h - 8} textAnchor="middle" fontSize="9" fill={isHov ? '#1A1A1A' : '#999'} fontWeight={isHov ? 700 : 400} fontFamily='"DM Mono", monospace'>
+            <text x={x + barW / 2} y={h - 8} textAnchor="middle" fontSize="12" fill={isHov ? '#1A1A1A' : '#808080'} fontWeight={isHov ? 700 : 400} fontFamily='"Send Sans", system-ui, sans-serif'>
               {monthNames[parseInt(month) - 1]}
             </text>
           </g>
@@ -252,228 +246,46 @@ function RevenueChart() {
 }
 
 // ============ MAIN COMPONENT ============
+const TxLink = ({ item }: { item: { amount: number; tx: string } | null | undefined }) =>
+  item ? <a href={`https://basescan.org/tx/${item.tx}`} target="_blank" rel="noopener noreferrer">{fmt(item.amount)}</a> : <span>—</span>;
+
 export default function Revenue() {
   const sources = [
-    { label: 'Sendtags', value: totalSendtags, color: '#1A1A1A' },
     { label: 'Trades', value: totalTrades, color: '#33C940' },
+    { label: 'Sendtags', value: totalSendtags, color: '#1A1A1A' },
     { label: 'Transactions', value: totalTransactions, color: '#A6A6A6' },
   ];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <div className="data-page">
+      <Stats items={[
+        { label: 'Total revenue', value: fmt(grandTotal), note: `${sendAppRevenue.length} months tracked` },
+        { label: 'Send', value: fmt(totalSendAppRevenue), note: 'Sendtags, trades, transactions' },
+        { label: 'Stablecoin', value: fmt(totalCusdRevenue), note: 'From DeFi vaults' },
+      ]} />
+      <p className="updated">Last updated {lastUpdated}</p>
 
-      {/* ── LAST UPDATED ── */}
-      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 8 }}>
-        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#33C940' }} />
-        <span style={{ fontFamily: '"DM Mono", ui-monospace, monospace', fontSize: 11, color: '#808080', letterSpacing: '0.02em' }}>
-          Last updated {lastUpdated}
-        </span>
+      <h2 id="send-revenue-by-month">Send revenue by month</h2>
+      <div className="data-card">
+        <div className="chart-scroll"><RevenueChart /></div>
+        <Split items={sources.map((s) => ({ label: s.label, pct: (s.value / totalSendAppRevenue) * 100, value: fmt(s.value), color: s.color, desc: pct(s.value, totalSendAppRevenue) }))} />
       </div>
 
-      {/* ── HERO: Bento ── */}
-      <div className="bento-hero">
-        {/* Grand total */}
-        <div className="bento-hero-main bento-hero-cell-large" style={{
-          background: '#1A1A1A',
-          padding: '44px 36px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          minHeight: '190px',
-        }}>
-          <div>
-            <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '3px', textTransform: 'uppercase', color: '#40FB50', marginBottom: '6px' }}>
-              Total Revenue
-            </div>
-            <div style={{ fontSize: '13px', color: '#808080', lineHeight: 1.6 }}>
-              All sources · {sendAppRevenue.length} months tracked
-            </div>
-          </div>
-          <div style={{ fontFamily: '"DM Mono", monospace', fontSize: '48px', fontWeight: 700, color: '#FFF', letterSpacing: '-2px', lineHeight: 1 }}>
-            {fmt(grandTotal)}
-          </div>
-        </div>
+      <h2 id="send-revenue-history">Send revenue history</h2>
+      <p>Sendtag and transaction revenue was tracked through 9/2026. From 10/2026 it&rsquo;s trades only. Each amount links to its transaction.</p>
+      <DataTable
+        columns={[{ label: 'Month' }, { label: 'Sendtags', num: true }, { label: 'Trades', num: true }, { label: 'Transactions', num: true }, { label: 'Total', num: true }]}
+        total={['Total', fmt(totalSendtags), fmt(totalTrades), fmt(totalTransactions), fmt(totalSendAppRevenue)]}
+        rows={sendAppRevenue.map((r) => [r.date, <TxLink key="s" item={r.sendtags} />, <TxLink key="t" item={r.trades} />, <TxLink key="x" item={r.transactions} />, <strong key="a">{fmt(r.total)}</strong>])}
+      />
 
-        {/* Send */}
-        <div style={{ background: '#1A1A1A', padding: '24px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#4D4D4D' }}>Send</div>
-          <div>
-            <div style={{ fontFamily: '"DM Mono", monospace', fontSize: '26px', fontWeight: 700, color: '#FFF', letterSpacing: '-1px' }}>{fmt(totalSendAppRevenue)}</div>
-            <div style={{ fontSize: '11px', color: '#4D4D4D', marginTop: '4px' }}>Sendtags · Trades · Transactions</div>
-          </div>
-        </div>
-
-        {/* Stablecoin */}
-        <div style={{ background: '#1A1A1A', padding: '24px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#4D4D4D' }}>Stablecoin Revenue</div>
-          <div>
-            <div style={{ fontFamily: '"DM Mono", monospace', fontSize: '26px', fontWeight: 700, color: '#FFF', letterSpacing: '-1px' }}>{fmt(totalCusdRevenue)}</div>
-            <div style={{ fontSize: '11px', color: '#4D4D4D', marginTop: '4px' }}>via DeFi vaults · monthly</div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── CHART + BREAKDOWN ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: '16px' }}>
-        {/* Chart */}
-        <div style={{ background: '#FFF', borderRadius: '20px', padding: '24px 28px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-          <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#999', marginBottom: '16px' }}>
-            Monthly Trend
-          </div>
-          <RevenueChart />
-          {/* Legend */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginTop: '12px' }}>
-            {sources.map((s) => (
-              <div key={s.label} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <div style={{ width: '10px', height: '10px', borderRadius: '2px', background: s.color }} />
-                <span style={{ fontSize: '11px', color: '#888' }}>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Source breakdown */}
-        <div style={{ background: '#FFF', borderRadius: '20px', padding: '24px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-          <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#999', marginBottom: '20px' }}>
-            By Source
-          </div>
-          {/* Proportional bar */}
-          <div style={{ display: 'flex', height: '6px', borderRadius: '3px', overflow: 'hidden', marginBottom: '20px' }}>
-            {sources.map((s) => (
-              <div key={s.label} style={{ width: pct(s.value, totalSendAppRevenue), background: s.color }} />
-            ))}
-          </div>
-          {sources.map((s, i) => (
-            <div key={s.label} style={{ padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid #f0f0f0' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '2px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <div style={{ width: '8px', height: '8px', borderRadius: '2px', background: s.color }} />
-                  <span style={{ fontSize: '13px', fontWeight: 600, color: '#1A1A1A' }}>{s.label}</span>
-                </div>
-                <span style={{ fontSize: '11px', color: '#aaa' }}>{pct(s.value, totalSendAppRevenue)}</span>
-              </div>
-              <div style={{ fontFamily: '"DM Mono", monospace', fontSize: '16px', fontWeight: 600, color: '#1A1A1A', paddingLeft: '16px' }}>
-                {fmt(s.value)}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ── SEND REVENUE TABLE ── */}
-      <div style={{ background: '#FFF', borderRadius: '20px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #EDEDED' }}>
-          <div style={{ fontSize: '15px', fontWeight: 600, color: '#1A1A1A' }}>Send Revenue History</div>
-          <div style={{ fontSize: '12px', color: '#888', marginTop: '2px' }}>Sendtag and transaction revenue tracked through 9/2026; trades only from 10/2026</div>
-        </div>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead>
-              <tr>
-                {['Date', 'Sendtags', 'Trades', 'Transactions', 'Total'].map((h, i) => (
-                  <th key={h} style={{
-                    textAlign: i === 4 ? 'right' : 'left',
-                    padding: '10px 16px',
-                    fontSize: '10px',
-                    fontWeight: 600,
-                    color: '#999',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px',
-                    borderBottom: '2px solid #EDEDED',
-                    fontFamily: '"DM Mono", monospace',
-                  }}>
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              <tr style={{ background: '#1A1A1A' }}>
-                <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 700, color: '#40FB50', fontFamily: '"DM Mono", monospace' }}>TOTAL</td>
-                <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 600, color: '#FFF', fontFamily: '"DM Mono", monospace' }}>{fmt(totalSendtags)}</td>
-                <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 600, color: '#FFF', fontFamily: '"DM Mono", monospace' }}>{fmt(totalTrades)}</td>
-                <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 600, color: '#FFF', fontFamily: '"DM Mono", monospace' }}>{fmt(totalTransactions)}</td>
-                <td style={{ padding: '14px 16px', fontSize: '13px', fontWeight: 700, color: '#40FB50', textAlign: 'right', fontFamily: '"DM Mono", monospace' }}>{fmt(totalSendAppRevenue)}</td>
-              </tr>
-              {sendAppRevenue.map((row) => (
-                <tr key={row.date}>
-                  <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 600, color: '#1A1A1A', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>
-                    {row.date}
-                  </td>
-                  {[row.sendtags, row.trades, row.transactions].map((item, ci) => (
-                    <td key={ci} style={{ padding: '12px 16px', fontSize: '13px', borderBottom: '1px solid #F0F0F0' }}>
-                      {item ? (
-                        <a
-                          href={`https://basescan.org/tx/${item.tx}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ color: '#1A1A1A', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', fontFamily: '"DM Mono", monospace' }}
-                        >
-                          {fmt(item.amount)}
-                          <ExtLink />
-                        </a>
-                      ) : (
-                        <span style={{ color: '#ddd' }}>—</span>
-                      )}
-                    </td>
-                  ))}
-                  <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 700, color: '#1A1A1A', textAlign: 'right', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>
-                    {fmt(row.total)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* ── STABLECOIN TABLE ── */}
-      <div style={{ background: '#FFF', borderRadius: '20px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #EDEDED' }}>
-          <div style={{ fontSize: '15px', fontWeight: 600, color: '#1A1A1A' }}>Stablecoin Revenue History</div>
-          <div style={{ fontSize: '12px', color: '#888', marginTop: '2px' }}>via DeFi vaults</div>
-        </div>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead>
-              <tr>
-                {['Date', 'Yield', 'Running Total'].map((h, i) => (
-                  <th key={h} style={{
-                    textAlign: i === 2 ? 'right' : 'left',
-                    padding: '10px 16px',
-                    fontSize: '10px',
-                    fontWeight: 600,
-                    color: '#999',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px',
-                    borderBottom: '2px solid #EDEDED',
-                    fontFamily: '"DM Mono", monospace',
-                  }}>
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              <tr style={{ background: '#1A1A1A' }}>
-                <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 700, color: '#40FB50', fontFamily: '"DM Mono", monospace' }}>TOTAL</td>
-                <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 600, color: '#FFF', fontFamily: '"DM Mono", monospace' }}>{fmt(totalCusdRevenue)}</td>
-                <td style={{ padding: '14px 16px', fontSize: '13px', fontWeight: 700, color: '#40FB50', textAlign: 'right', fontFamily: '"DM Mono", monospace' }}>{fmt(totalCusdRevenue)}</td>
-              </tr>
-              {cusdRevenue.map((row, i) => {
-                const runningTotal = totalCusdRevenue - cusdRevenue.slice(0, i).reduce((sum, r) => sum + r.total, 0);
-                return (
-                  <tr key={row.date}>
-                    <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 600, color: '#1A1A1A', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>{row.date}</td>
-                    <td style={{ padding: '12px 16px', fontSize: '13px', color: '#1A1A1A', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>{fmt(row.yield)}</td>
-                    <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 600, color: '#888', textAlign: 'right', fontFamily: '"DM Mono", monospace', borderBottom: '1px solid #F0F0F0' }}>{fmt(runningTotal)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <h2 id="stablecoin-revenue-history">Stablecoin revenue history</h2>
+      <p>Yield from DeFi vaults, by month.</p>
+      <DataTable
+        columns={[{ label: 'Month' }, { label: 'Yield', num: true }, { label: 'Running total', num: true }]}
+        total={['Total', fmt(totalCusdRevenue), fmt(totalCusdRevenue)]}
+        rows={cusdRevenue.map((r, i) => [r.date, fmt(r.yield), fmt(totalCusdRevenue - cusdRevenue.slice(0, i).reduce((sum, x) => sum + x.total, 0))])}
+      />
     </div>
   );
 }

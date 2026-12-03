@@ -10,14 +10,13 @@ const PRODUCTS = [
   { key: 'cusd-stablecoin', title: 'CUSD', desc: 'A dollar stablecoin on Canton.', img: '/img/cusdstablecoin.jpg' },
   { key: 'send-safe', title: 'Send Safe', desc: 'A multisig wallet on Canton.', img: '/img/sendapps.png' },
   { key: 'send-connect', title: 'Send Connect', desc: 'A browser wallet for Canton apps.', img: '/img/sendapps.png' },
-  { key: 'pool-party', title: 'Pool Party', desc: 'An AMM on Canton.', img: '/img/PoolParty_Icon.png' },
   { key: 'asset-relayer', title: 'Asset Relayer', desc: 'The bridge between Base and Canton.', img: '/img/asset-relayer.svg' },
 ];
 
 const ABOUT = [
   { key: 'welcome', title: 'Send Foundation', desc: 'Who we are, our vision and team.', icon: 'diversity_3' },
   { key: 'finance', title: 'Finance', desc: 'Revenue, business models and funding.', icon: 'bar_chart' },
-  { key: 'miscellaneous', title: 'Roadmap and brand', desc: 'What we are building, plus logos and links.', icon: 'map' },
+  { key: 'miscellaneous', title: 'Shipped and brand', desc: 'What we have shipped, plus our logos.', icon: 'rocket_launch' },
   { key: 'legal', title: 'Legal', desc: 'Terms, privacy and disclosures.', icon: 'gavel' },
 ];
 
@@ -83,7 +82,7 @@ export default function HomeLanding() {
             </div>
           </Link>
           {rest.map((p, i) => (
-            <Link key={p.key} href={`/docs/${p.key}`} className={`bento-card${i >= rest.length - 2 ? ' bento-wide' : ''}`}>
+            <Link key={p.key} href={`/docs/${p.key}`} className={`bento-card${i === rest.length - 1 ? ' bento-full' : ''}`}>
               <div className="bento-row">
                 <Image src={p.img} alt="" width={44} height={44} className="bento-icon" />
                 <span className="bento-arrow"><Arrow /></span>

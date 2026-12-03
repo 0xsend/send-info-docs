@@ -7,44 +7,17 @@ title: Partners
 
 Stablecoins are becoming core financial infrastructure. But infrastructure only matters if it's used.
 
-The CUSD Partner program supports the teams, projects, and protocols that put CUSD to work — whether that's embedding CUSD into a consumer dApp, holding it as a reserve asset, or providing liquidity to keep markets deep. This isn't about adding another stablecoin option. It's about building privacy-first, compliant, and programmable financial systems around a stable asset designed for real-world use.
+The CUSD Partner program supports the teams, projects, and protocols that put CUSD to work — whether that's embedding CUSD into a consumer dApp, holding it as a reserve asset, or providing liquidity to keep markets deep. This isn't about adding another stablecoin option. It's about building compliant, programmable financial systems around a stable asset designed for real-world use.
 
 ## Partnership Tiers
 
 There are three ways to partner with CUSD, depending on how you're using it.
 
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px', marginBottom: '28px', marginTop: '20px' }}>
-
-<div style={{ background: '#FFF', border: '1px solid #E0E0E0', borderTop: '3px solid #40FB50', borderRadius: '12px', padding: '20px 22px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-  <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#1a8a2e', marginBottom: '8px' }}>Tier 1</div>
-  <div style={{ fontSize: '15px', fontWeight: 700, color: '#122023', marginBottom: '8px' }}>Basic Grants</div>
-  <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.55, marginBottom: '12px' }}>
-    For dApps natively integrating CUSD as a payment, treasury, lending, or settlement asset.
-  </div>
-  <div style={{ fontSize: '11px', color: '#999' }}>$CC grants · milestone-based</div>
-</div>
-
-<div style={{ background: '#FFF', border: '1px solid #E0E0E0', borderTop: '3px solid #1a8a2e', borderRadius: '12px', padding: '20px 22px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-  <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#1a8a2e', marginBottom: '8px' }}>Tier 2</div>
-  <div style={{ fontSize: '15px', fontWeight: 700, color: '#122023', marginBottom: '8px' }}>Reserve Partners</div>
-  <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.55, marginBottom: '12px' }}>
-    For protocols using CUSD as a reserve asset, collateral, or backing for issued tokens.
-  </div>
-  <div style={{ fontSize: '11px', color: '#999' }}>Larger $CC grants · KPI-driven tranches</div>
-</div>
-
-<div style={{ background: '#FFF', border: '1px solid #E0E0E0', borderTop: '3px solid #2aaa3e', borderRadius: '12px', padding: '20px 22px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-  <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#1a8a2e', marginBottom: '8px' }}>Tier 3</div>
-  <div style={{ fontSize: '15px', fontWeight: 700, color: '#122023', marginBottom: '8px' }}>Liquidity Partners</div>
-  <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.55, marginBottom: '12px' }}>
-    For market makers and LPs deepening CUSD pools on Pool Party and other Canton venues.
-  </div>
-  <div style={{ fontSize: '11px', color: '#999' }}>Volume-based incentives · LP rewards</div>
-</div>
-
-</div>
-
----
+<Cards items={[
+  { title: 'Basic grants', desc: 'For apps using CUSD for payments, treasury, lending or settlement.', meta: 'Tier 1 · $CC grants, milestone-based' },
+  { title: 'Reserve partners', desc: 'For protocols using CUSD as a reserve asset, collateral, or backing for issued tokens.', meta: 'Tier 2 · Larger $CC grants, KPI-driven' },
+  { title: 'Liquidity partners', desc: 'For market makers and liquidity providers deepening CUSD markets on Canton.', meta: 'Tier 3 · Volume-based incentives' },
+]} />
 
 ## Tier 1 — Basic Grants
 
@@ -79,7 +52,7 @@ For protocols that adopt CUSD as a core reserve asset, collateral type, or backi
 
 ## Tier 3 — Liquidity Partners
 
-For market makers, professional LPs, and protocols that deepen CUSD liquidity on Pool Party and other Canton venues. Compensation is tied to liquidity depth and trading volume rather than integration milestones.
+For market makers, professional LPs, and protocols that deepen CUSD liquidity on Canton venues. Compensation is tied to liquidity depth and trading volume rather than integration milestones.
 
 **Typical structures:**
 
@@ -96,7 +69,7 @@ Across all tiers, we prioritize partners that demonstrate:
 - **Clear CUSD integration** — not a generic "add a stablecoin" plan
 - **Technical readiness** — prototype, roadmap, or production plan
 - **Real demand** — users, pipelines, or institutional interest
-- **Canton-native thinking** — leveraging privacy and selective disclosure
+- **Canton-native thinking** — making use of what Canton does well, like selective disclosure
 - **Sustainability** — models that extend beyond grant funding
 
 ## How to Apply
@@ -121,7 +94,7 @@ What happens next:
 
 Not every collaboration starts with funding. We also work with teams on:
 
-- **Liquidity support** through Pool Party
+- **Liquidity support**
 - **Primary issuance flows** via Brale
 - **Technical introductions** across the ecosystem
 - **Joint go-to-market efforts**

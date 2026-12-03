@@ -5,4 +5,59 @@ title: Overview
 
 # Asset Relayer
 
-<AssetRelayer />
+Move SEND, USDC, cbBTC and frxUSD between Base and Canton, in both directions.
+
+<Actions items={[
+  { label: 'Open Send on Canton', href: 'https://send.cantonwallet.com' },
+  { label: 'How to bridge', href: '/docs/asset-relayer/how-to-bridge' },
+]} />
+
+<Stats items={[
+  { label: 'Networks', value: 'Base ↔ Canton', note: 'ERC-20 to CIP-56' },
+  { label: 'Bridge time', value: 'Under 3 min', note: 'From lock to mint' },
+  { label: 'Assets', value: '4', note: 'SEND, USDC, cbBTC, frxUSD' },
+]} />
+
+## How it works
+
+<Steps items={[
+  { title: 'Lock', desc: "Your Base asset is locked in Asset Relayer's reserve contracts, built on Circle's xReserve framework." },
+  { title: 'Mint', desc: 'A wrapped .B token is minted to your Canton wallet through the Digital Assets Utility Registry.' },
+  { title: 'Use', desc: 'Hold, transfer or use the .B token across Canton apps. Transfers work in both directions.' },
+]} />
+
+## Supported assets
+
+| On Base | On Canton | What it is |
+|---|---|---|
+| **SEND** | SEND.B | The Send ecosystem token |
+| **USDC** | USDC.B | Base USDC bridged onto Canton |
+| **cbBTC** | cbBTC.B | Coinbase Wrapped BTC, 1:1 backed by BTC in Coinbase custody |
+| **frxUSD** | frxUSD.B | Frax's dollar |
+
+## Features
+
+<Rows items={[
+  { label: 'Both directions', detail: 'Transfers move both ways between Base (ERC-20) and Canton (CIP-56).' },
+  { label: 'Reserve contracts', detail: "Contracts on Base are built on Circle's xReserve framework." },
+  { label: 'Issuer control', detail: 'Asset issuers keep control through a composable framework, not a hard-coded asset list.' },
+]} />
+
+## Security
+
+A majority of independent signers has to approve, so no single signer can move funds alone.
+
+<Rows items={[
+  { label: 'Signatures', detail: 'Canton DAML primitives through Send Safe' },
+  { label: 'Quorum', detail: 'A majority of independent signers' },
+  { label: 'Who can sign', detail: 'Canton Foundation or a supervalidator' },
+  { label: 'Signer onboarding', detail: 'Operational security checklist and attestation required' },
+  { label: 'Issuance registry', detail: 'Digital Assets Utility Registry' },
+]} />
+
+## Where to use it
+
+<Cards items={[
+  { title: 'In Send on Canton', desc: 'A dedicated bridge page on web and mobile. Bridge from Base, hold, transfer and trade in one place.' },
+  { title: 'Standalone bridge', desc: 'No Send account required. Connect your wallet and bridge directly, with the same security model.' },
+]} />

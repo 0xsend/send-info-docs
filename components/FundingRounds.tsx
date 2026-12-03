@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { DataTable, Stats } from './mdx/Blocks.jsx';
 
 // ============ FUNDING DATA ============
 const fundingRounds = [
@@ -19,9 +20,7 @@ const avgPrice = totalRaised / totalTokensSold;
 const fmt = (n: number) => `$${n.toLocaleString()}`;
 const fmtNum = (n: number) => n >= 1000000 ? `${(n / 1000000).toFixed(1)}M` : n >= 1000 ? `${(n / 1000).toFixed(0)}K` : n.toLocaleString();
 const fmtPrice = (n: number) => `$${n.toFixed(4)}`;
-const MONO = '"DM Mono", monospace';
-const LABEL: React.CSSProperties = { fontSize: '10px', fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#808080' };
-const CARD: React.CSSProperties = { background: '#FFF', borderRadius: '20px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' };
+const MONO = '"Send Sans", system-ui, sans-serif';
 
 // ============ AMOUNT RAISED CHART ============
 function FundingChart() {
@@ -44,7 +43,7 @@ function FundingChart() {
         return (
           <g key={i}>
             <line x1={pad.left} y1={y} x2={w - pad.right} y2={y} stroke="#f0f0f0" />
-            <text x={pad.left - 8} y={y + 3} textAnchor="end" fontSize="9" fill="#bbb" fontFamily={MONO}>
+            <text x={pad.left - 8} y={y + 3} textAnchor="end" fontSize="12" fill="#808080" fontFamily={MONO}>
               {val >= 1000 ? `$${(val / 1000).toFixed(0)}K` : `$${val.toFixed(0)}`}
             </text>
           </g>
@@ -64,12 +63,12 @@ function FundingChart() {
             <rect
               x={x} y={pad.top + ih - barH} width={barW} height={barH}
               fill="#1A1A1A" rx="4"
-              opacity={dim ? 0.15 : isHov ? 1 : 0.85}
+              opacity={dim ? 0.2 : 1}
               style={{ transition: 'opacity 0.15s' }}
             />
 
             {/* Price label above each bar (always visible) */}
-            <text x={x + barW / 2} y={pad.top + ih - barH - 8} textAnchor="middle" fontSize="10" fontWeight="700" fill={isHov ? '#33C940' : '#33C940'} fontFamily={MONO} opacity={dim ? 0.4 : 1}>
+            <text x={x + barW / 2} y={pad.top + ih - barH - 8} textAnchor="middle" fontSize="13" fontWeight="700" fill="#1A1A1A" fontFamily={MONO} opacity={dim ? 0.4 : 1}>
               {fmtPrice(r.price)}
             </text>
 
@@ -77,16 +76,16 @@ function FundingChart() {
             {isHov && (
               <g>
                 <rect x={x + barW / 2 - 70} y={pad.top + ih - barH - 78} width="140" height="44" rx="6" fill="#1A1A1A" />
-                <text x={x + barW / 2} y={pad.top + ih - barH - 60} textAnchor="middle" fontSize="10" fill="#808080" fontFamily={MONO}>Raised</text>
+                <text x={x + barW / 2} y={pad.top + ih - barH - 60} textAnchor="middle" fontSize="13" fill="#808080" fontFamily={MONO}>Raised</text>
                 <text x={x + barW / 2} y={pad.top + ih - barH - 44} textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFF" fontFamily={MONO}>{fmt(r.amount)}</text>
               </g>
             )}
 
             {/* X labels */}
-            <text x={x + barW / 2} y={h - 28} textAnchor="middle" fontSize="12" fontWeight="600" fill={isHov ? '#1A1A1A' : '#888'} fontFamily={MONO}>
+            <text x={x + barW / 2} y={h - 28} textAnchor="middle" fontSize="12" fontWeight="600" fill={isHov ? '#1A1A1A' : '#4D4D4D'} fontFamily={MONO}>
               R{r.round}
             </text>
-            <text x={x + barW / 2} y={h - 12} textAnchor="middle" fontSize="9" fill="#bbb" fontFamily={MONO}>
+            <text x={x + barW / 2} y={h - 10} textAnchor="middle" fontSize="12" fill="#808080" fontFamily={MONO}>
               {r.date.split(' ')[0].substring(0, 3)} '{r.date.split(' ')[1].slice(-2)}
             </text>
           </g>
@@ -99,138 +98,24 @@ function FundingChart() {
 // ============ MAIN COMPONENT ============
 export default function FundingRounds() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <div className="data-page">
+      <Stats items={[
+        { label: 'Total raised', value: fmt(totalRaised), note: `${fundingRounds.length} rounds` },
+        { label: 'Tokens sold', value: fmtNum(totalTokensSold), note: `${((totalTokensSold / 1_000_000_000) * 100).toFixed(1)}% of supply` },
+        { label: 'Average price', value: fmtPrice(avgPrice), note: 'Weighted across all rounds' },
+        { label: 'Contributors', value: totalContributors, note: 'Across all rounds' },
+      ]} />
 
-      {/* ── HERO ── */}
-      <div className="bento-hero">
-        {/* Total raised */}
-        <div className="bento-hero-main bento-hero-cell-large" style={{ background: '#1A1A1A', padding: '44px 36px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '200px' }}>
-          <div>
-            <div style={{ ...LABEL, color: '#40FB50', letterSpacing: '3px', marginBottom: '6px' }}>Total Raised</div>
-            <div style={{ fontSize: '13px', color: '#808080', lineHeight: 1.6 }}>
-              Across {fundingRounds.length} funding rounds · {totalContributors} contributors
-            </div>
-          </div>
-          <div style={{ fontFamily: MONO, fontSize: '48px', fontWeight: 700, color: '#FFF', letterSpacing: '-2px', lineHeight: 1 }}>
-            {fmt(totalRaised)}
-          </div>
-        </div>
+      <h2 id="raised-by-round">Raised by round</h2>
+      <p>Bars show the amount raised. The price per token is above each bar.</p>
+      <div className="data-card chart-scroll"><FundingChart /></div>
 
-        {/* Tokens Sold */}
-        <div style={{ background: '#1A1A1A', padding: '24px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={LABEL}>Tokens Sold</div>
-          <div>
-            <div style={{ fontFamily: MONO, fontSize: '26px', fontWeight: 700, color: '#FFF', letterSpacing: '-1px' }}>{fmtNum(totalTokensSold)}</div>
-            <div style={{ fontSize: '11px', color: '#4D4D4D', marginTop: '4px' }}>{((totalTokensSold / 1_000_000_000) * 100).toFixed(1)}% of supply</div>
-          </div>
-        </div>
-
-        {/* Avg Price + Contributors */}
-        <div style={{ background: '#1A1A1A', padding: '24px 28px', display: 'flex', gap: '24px' }}>
-          <div style={{ flex: 1 }}>
-            <div style={LABEL}>Avg Price</div>
-            <div style={{ fontFamily: MONO, fontSize: '22px', fontWeight: 700, color: '#FFF', marginTop: '6px' }}>{fmtPrice(avgPrice)}</div>
-            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '2px' }}>Weighted across all rounds</div>
-          </div>
-          <div>
-            <div style={LABEL}>Contributors</div>
-            <div style={{ fontFamily: MONO, fontSize: '22px', fontWeight: 700, color: '#FFF', marginTop: '6px' }}>{totalContributors}</div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── COMBINED CHART ── */}
-      <div style={{ ...CARD, padding: '24px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '16px' }}>
-          <div style={LABEL}>Amount Raised by Round</div>
-          <div style={{ display: 'flex', gap: '16px' }}>
-            <span style={{ fontSize: '10px', color: '#999', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ display: 'inline-block', width: '12px', height: '8px', borderRadius: '2px', background: '#1A1A1A' }} />
-              Amount Raised
-            </span>
-            <span style={{ fontSize: '10px', color: '#33C940', fontFamily: MONO }}>
-              Price shown above each bar
-            </span>
-          </div>
-        </div>
-        <FundingChart />
-        {/* Price summary strip */}
-        <div className="responsive-3col" style={{ gap: '0', borderTop: '1px solid #f0f0f0', marginTop: '16px', paddingTop: '16px' }}>
-          <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: '10px', color: '#999', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '4px' }}>Starting</div>
-            <div style={{ fontFamily: MONO, fontSize: '16px', fontWeight: 700, color: '#1A1A1A' }}>{fmtPrice(fundingRounds[0].price)}</div>
-            <div style={{ fontSize: '10px', color: '#ccc' }}>TGE</div>
-          </div>
-          <div style={{ textAlign: 'center', borderLeft: '1px solid #f0f0f0', borderRight: '1px solid #f0f0f0' }}>
-            <div style={{ fontSize: '10px', color: '#999', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '4px' }}>Peak</div>
-            <div style={{ fontFamily: MONO, fontSize: '16px', fontWeight: 700, color: '#33C940' }}>{fmtPrice(Math.max(...fundingRounds.map(r => r.price)))}</div>
-            <div style={{ fontSize: '10px', color: '#ccc' }}>R3</div>
-          </div>
-          <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: '10px', color: '#999', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '4px' }}>Latest</div>
-            <div style={{ fontFamily: MONO, fontSize: '16px', fontWeight: 700, color: '#1A1A1A' }}>{fmtPrice(fundingRounds[fundingRounds.length - 1].price)}</div>
-            <div style={{ fontSize: '10px', color: '#ccc' }}>R4</div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── ROUNDS TABLE ── */}
-      <div style={{ ...CARD, overflow: 'hidden' }}>
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #EDEDED' }}>
-          <div style={{ fontSize: '15px', fontWeight: 600, color: '#1A1A1A' }}>Funding Rounds</div>
-        </div>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead>
-              <tr>
-                {['Round', 'Date', 'Raised', 'Price', 'Tokens', 'Contributors'].map((h, i) => (
-                  <th key={h} style={{
-                    textAlign: i < 2 ? 'left' : 'right',
-                    padding: '10px 16px',
-                    fontSize: '10px',
-                    fontWeight: 600,
-                    color: '#999',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px',
-                    borderBottom: '2px solid #EDEDED',
-                    fontFamily: MONO,
-                  }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {fundingRounds.map((r, ri) => (
-                <tr key={r.round} style={{ background: ri % 2 === 0 ? '#fafafa' : '#FFF' }}>
-                  <td style={{ padding: '12px 16px', fontSize: '13px', fontWeight: 600, color: '#1A1A1A', fontFamily: MONO, borderBottom: '1px solid #f0f0f0' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#40FB50' }} />
-                      {r.label === 'TGE' ? 'Round 1 (TGE)' : `Round ${r.round}`}
-                    </div>
-                  </td>
-                  <td style={{ padding: '12px 16px', fontSize: '13px', color: '#888', borderBottom: '1px solid #f0f0f0' }}>{r.date}</td>
-                  <td style={{ padding: '12px 16px', fontSize: '13px', textAlign: 'right', fontWeight: 600, color: '#1A1A1A', fontFamily: MONO, borderBottom: '1px solid #f0f0f0' }}>{fmt(r.amount)}</td>
-                  <td style={{ padding: '12px 16px', fontSize: '12px', textAlign: 'right', color: '#888', fontFamily: MONO, borderBottom: '1px solid #f0f0f0' }}>{fmtPrice(r.price)}</td>
-                  <td style={{ padding: '12px 16px', fontSize: '12px', textAlign: 'right', color: '#888', fontFamily: MONO, borderBottom: '1px solid #f0f0f0' }}>{fmtNum(r.tokens)}</td>
-                  <td style={{ padding: '12px 16px', fontSize: '12px', textAlign: 'right', color: '#888', fontFamily: MONO, borderBottom: '1px solid #f0f0f0' }}>{r.contributors}</td>
-                </tr>
-              ))}
-              <tr style={{ background: '#1A1A1A' }}>
-                <td style={{ padding: '14px 16px', fontSize: '12px', fontWeight: 700, color: '#40FB50', fontFamily: MONO }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#40FB50' }} />
-                    Total
-                  </div>
-                </td>
-                <td style={{ padding: '14px 16px', color: '#4D4D4D' }}>—</td>
-                <td style={{ padding: '14px 16px', textAlign: 'right', fontWeight: 700, color: '#40FB50', fontFamily: MONO }}>{fmt(totalRaised)}</td>
-                <td style={{ padding: '14px 16px', textAlign: 'right', color: '#4D4D4D', fontFamily: MONO, fontSize: '12px' }}>—</td>
-                <td style={{ padding: '14px 16px', textAlign: 'right', fontWeight: 600, color: '#FFF', fontFamily: MONO, fontSize: '12px' }}>{fmtNum(totalTokensSold)}</td>
-                <td style={{ padding: '14px 16px', textAlign: 'right', fontWeight: 600, color: '#FFF', fontFamily: MONO, fontSize: '12px' }}>{totalContributors}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <h2 id="all-rounds">All rounds</h2>
+      <DataTable
+        columns={[{ label: 'Round' }, { label: 'Date' }, { label: 'Raised', num: true }, { label: 'Price', num: true }, { label: 'Tokens', num: true }, { label: 'Contributors', num: true }]}
+        total={['Total', '', fmt(totalRaised), '', fmtNum(totalTokensSold), totalContributors]}
+        rows={fundingRounds.map((r) => [<strong key="r">{r.label === 'TGE' ? 'Round 1 (TGE)' : `Round ${r.round}`}</strong>, r.date, fmt(r.amount), fmtPrice(r.price), fmtNum(r.tokens), r.contributors])}
+      />
     </div>
   );
 }

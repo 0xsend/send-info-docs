@@ -3,6 +3,52 @@ id: cusd-stablecoin-overview
 title: Overview
 ---
 
-# CUSD Stablecoin
+# CUSD
 
-<CUSDOverview />
+A dollar stablecoin for Canton Network, issued by Brale and backed 1:1 by US dollar reserves.
+
+{/* From the latest row of the Reserves Report. Update both together. */}
+<Stats items={[
+  { label: 'CUSD outstanding', value: '$278,169.87', note: 'End of July 2026' },
+  { label: 'Average daily', value: '$339,660.52', note: 'July 2026' },
+  { label: 'Monthly revenue', value: '$926.40', note: 'Goes to the Ecosystem Fund' },
+]} />
+
+## How it works
+
+<Steps items={[
+  { title: 'Mint', desc: 'CUSD is minted 1:1 against US dollar reserves through Brale.' },
+  { title: 'Use', desc: 'Send, receive and hold CUSD on Canton Network.' },
+  { title: 'Grow', desc: 'Revenue from the reserves goes to the CUSD Ecosystem Fund.' },
+]} />
+
+## Features
+
+<Rows items={[
+  { label: 'Regulated issuer', detail: 'Brale handles compliance, monitoring, minting and redeeming' },
+  { label: 'Built for Canton', detail: 'Runs natively on Canton Network' },
+  { label: 'Confidential transfers', detail: 'Amounts and counterparties are visible only to the parties involved, and can be shared with auditors or regulators when required' },
+  { label: 'API access', detail: "Programmatic integrations through Brale's issuance APIs" },
+]} />
+
+## Who does what
+
+<Cards items={[
+  { title: 'Send', desc: 'Product owner and distributor. Brings CUSD to Send products and drives adoption on Canton Network.' },
+  { title: 'Brale', desc: 'Regulated issuer. Handles compliance, monitoring, minting, redeeming and reserves.' },
+]} />
+
+## Where to use it
+
+<Cards items={[
+  { title: 'Send', desc: 'Hold and send CUSD on Canton, signed with your passkey.' },
+  { title: 'Send Safe', desc: 'Hold, send and manage CUSD with shared approvals.' },
+]} />
+
+<LinkCards items={[
+  { title: 'Ecosystem Fund', desc: 'How CUSD revenue is used', href: '/docs/cusd-stablecoin/buybacks' },
+  { title: 'Reserves Report', desc: 'Monthly reports from Brale', href: '/docs/cusd-stablecoin/reserves-report' },
+  { title: 'Partners', desc: 'Build with CUSD', href: '/docs/cusd-stablecoin/partners' },
+]} />
+
+<Note>CUSD is issued by Brale, a regulated issuer. CUSD is not legal tender and is not insured by the FDIC, SIPC, or any government agency. CUSD holders do not directly receive yield, interest, or distributions from reserve economics. CUSD availability may be restricted in certain jurisdictions. This page is for informational purposes only and does not constitute an offer to sell or the solicitation of an offer to buy any securities.</Note>

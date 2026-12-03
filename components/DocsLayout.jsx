@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import SidebarNav from './SidebarNav';
 import WelcomeHero from './WelcomeHero';
-import { navigationCards } from './WelcomePage';
 import SiteHeader from './SiteHeader';
 import TopBar from './TopBar';
 import HomeLanding from './HomeLanding';
@@ -41,9 +40,6 @@ const heroItemIcons = {
   'send-safe/wallet-maintenance': <HeroIcon name="build" />,
   'send-safe/safe': <HeroIcon name="shield" />,
   'send-connect/overview': <HeroIcon name="extension" />,
-  'pool-party/overview': <HeroIcon name="pool" />,
-  'pool-party/liquidity-pairs': <HeroIcon name="water_drop" />,
-  'pool-party/faqs': <HeroIcon name="help" />,
   'asset-relayer/overview': <HeroIcon name="compare_arrows" />,
   'asset-relayer/how-to-bridge': <HeroIcon name="route" />,
   'asset-relayer/integration-guide': <HeroIcon name="code" />,
@@ -51,7 +47,7 @@ const heroItemIcons = {
   'finance/funding-rounds': <HeroIcon name="trending_up" />,
   'finance/revenue': <HeroIcon name="bar_chart" />,
   'finance/business-models': <HeroIcon name="adjust" />,
-  'miscellaneous/roadmap': <HeroIcon name="arrow_forward" />,
+  'miscellaneous/shipped': <HeroIcon name="arrow_forward" />,
   'miscellaneous/brand-links-assets': <HeroIcon name="campaign" />,
   'legal/affiliate-marketing-disclaimer': <HeroIcon name="handshake" />,
   'legal/disclaimer': <HeroIcon name="warning" />,
@@ -81,7 +77,6 @@ export default function DocsLayout({ children, treeData, headings = [] }) {
     'send-mobile-apps': 'Send',
     'send-safe': 'Send Safe',
     'send-connect': 'Send Connect',
-    'pool-party': 'Pool Party',
     'asset-relayer': 'Asset Relayer',
     'cusd-stablecoin': 'CUSD Stablecoin',
     'finance': 'Finance',
@@ -113,17 +108,16 @@ export default function DocsLayout({ children, treeData, headings = [] }) {
     'send-mobile-apps': 'The Send app: move it, track it, save it, invest it.',
     'send-safe': 'A multisig wallet on Canton.',
     'send-connect': 'A browser wallet for Canton apps.',
-    'pool-party': 'An AMM on Canton.',
     'asset-relayer': 'The bridge between Base and Canton.',
     'cusd-stablecoin': 'CUSD, a dollar stablecoin on Canton.',
     finance: 'Revenue, business models and funding.',
-    miscellaneous: 'Roadmap, brand links and assets.',
+    miscellaneous: 'What we\'ve shipped, brand and logos.',
     legal: 'Terms, privacy and disclosures.'
   };
 
   const heroCards = useMemo(() => {
     if (!shouldShowHero) return [];
-    if (isRoot) return navigationCards;
+    if (isRoot) return [];
     return effectiveSectionItems.map((item) => {
       const titleText = item.title;
       const href = `/docs/${item.id}`;
