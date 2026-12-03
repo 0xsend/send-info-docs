@@ -8,6 +8,8 @@ import SidebarNav from './SidebarNav';
 import WelcomeHero from './WelcomeHero';
 import { navigationCards } from './WelcomePage';
 import SiteHeader from './SiteHeader';
+import TopBar from './TopBar';
+import HomeLanding from './HomeLanding';
 
 const HeroIcon = ({ name }) => (
   <span className="material-symbols-outlined" style={{ fontSize: '28px', color: '#1C1B1F' }} aria-hidden="true">{name}</span>
@@ -104,21 +106,20 @@ export default function DocsLayout({ children, treeData, headings = [] }) {
   const effectiveSectionItems = (treeData && effectiveSection && treeData[effectiveSection]) ? treeData[effectiveSection] : [];
   const sectionLandingPath = section ? `/docs/${section}` : null;
   const shouldShowHero = isRoot || isSectionLanding;
-  const heroConfigMap = {
-    root: { image: '/img/yourprivateneobank.png', aria: 'Your private neobank - Send' },
-    welcome: { image: '/img/privatebydefault.png', aria: 'Private by default - Send Foundation' },
-    'send-token': { image: '/img/send-token-banner.png', aria: 'Send Token documentation banner' },
-    'send-mobile-apps': { image: '/img/globalbynature.png', aria: 'Global by nature - Send' },
-    'send-safe': { image: '/img/theprivacyfirstwallet.png', aria: 'The privacy first wallet - Send Safe' },
-    'send-connect': { image: '/img/theprivacyfirstwallet.png', aria: 'Send Connect - Browser wallet for Canton dApps' },
-    'pool-party': { image: '/img/pool_party_banner.jpeg', aria: 'Pool Party - Confidential AMM on Canton' },
-    'asset-relayer': { image: '/img/asset_relayer_banner.png', aria: 'Asset Relayer - Bridge between Base and Canton' },
-    'cusd-stablecoin': { image: '/img/cusd-banner.png', aria: 'CUSD stablecoin overview banner' },
-    finance: { image: '/img/futurecash.png', aria: 'Future cash - Finance' },
-    miscellaneous: { image: '/img/thefutureofmoney.png', aria: 'The future of money - Miscellaneous' },
-    legal: { image: '/img/stayingtransparent.png', aria: 'Staying transparent - Legal' }
+  // Short plain line under each section's hero title (brand look: no baked-in banner text).
+  const heroSubMap = {
+    welcome: 'The foundation behind Send.',
+    'send-token': 'SEND, the token behind the Send network.',
+    'send-mobile-apps': 'The Send app: move it, track it, save it, invest it.',
+    'send-safe': 'A multisig wallet on Canton.',
+    'send-connect': 'A browser wallet for Canton apps.',
+    'pool-party': 'An AMM on Canton.',
+    'asset-relayer': 'The bridge between Base and Canton.',
+    'cusd-stablecoin': 'CUSD, a dollar stablecoin on Canton.',
+    finance: 'Revenue, business models and funding.',
+    miscellaneous: 'Roadmap, brand links and assets.',
+    legal: 'Terms, privacy and disclosures.'
   };
-  const heroConfig = isRoot ? heroConfigMap.root : (heroConfigMap[effectiveSection] || { image: '/img/globalwallet.png', aria: `${sectionLabel} hero` });
 
   const heroCards = useMemo(() => {
     if (!shouldShowHero) return [];
@@ -176,12 +177,23 @@ export default function DocsLayout({ children, treeData, headings = [] }) {
               <span></span>
             </button>
           </div>
-          {shouldShowHero && (
+          <TopBar
+            crumbs={
+              isRoot
+                ? []
+                : isSectionLanding
+                  ? [{ label: sectionLabel }]
+                  : [
+                      { label: sectionLabel, href: sectionLandingPath },
+                      ...(isFeaturePage ? [{ label: 'Features', href: '/docs/features' }] : []),
+                      { label: currentPageTitle },
+                    ]
+            }
+          />
+          {isRoot && <HomeLanding />}
+          {shouldShowHero && !isRoot && (
             <>
-              <div className="welcome-header">
-                <div className="welcome-title">{sectionLabel}</div>
-              </div>
-              <WelcomeHero backgroundImage={heroConfig.image} ariaLabel={heroConfig.aria} />
+              <WelcomeHero title={sectionLabel} sub={heroSubMap[effectiveSection]} photos={false} />
               {heroCards.length > 0 && (
                 <div className={`navigation-grid ${isRoot ? 'grid-2-col' : 'grid-3-col'}`}>
                   {heroCards.map((card) => (
@@ -212,37 +224,13 @@ export default function DocsLayout({ children, treeData, headings = [] }) {
             </>
           )}
           {!shouldShowHero && (
-            <>
-              <div className="breadcrumb-row">
-                {sectionLandingPath ? (
-                  <Link
-                    href={sectionLandingPath}
-                    className="breadcrumb-link breadcrumb-section"
-                  >
-                    {sectionLabel}
-                  </Link>
-                ) : (
-                  <span className="breadcrumb-link breadcrumb-section">{sectionLabel}</span>
-                )}
-                {isFeaturePage && (
-                  <>
-                    <span className="breadcrumb-separator">&gt;</span>
-                    <span className="breadcrumb-subsection">Features</span>
-                  </>
-                )}
-                <span className="breadcrumb-separator">&gt;</span>
-                <span className="breadcrumb-current">{currentPageTitle}</span>
-              </div>
-              <div className="divider"></div>
-            </>
-          )}
-          {!shouldShowHero && (
             <div className={`article-layout${headings.length ? ' has-toc' : ''}`}>
               <div className="article-container">
                 {children}
               </div>
               {headings.length > 0 && (
                 <aside className="article-toc" aria-label="On this page">
+                  <div className="toc-label">On this page</div>
                   <ul className="toc-list">
                     {headings.map((heading) => (
                       <li

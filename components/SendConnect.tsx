@@ -1,8 +1,8 @@
 'use client';
 
 const MONO = '"DM Mono", monospace';
-const LABEL: React.CSSProperties = { fontSize: '10px', fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#6b7c7f' };
-const CARD: React.CSSProperties = { background: '#FFF', borderRadius: '12px', border: '1px solid #E0E0E0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' };
+const LABEL: React.CSSProperties = { fontSize: '10px', fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#808080' };
+const CARD: React.CSSProperties = { background: '#FFF', borderRadius: '20px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' };
 
 const CHROME_WEB_STORE_URL = 'https://chromewebstore.google.com/detail/send-connect/ldmohiccoioolenadmogclhoklmanpgi';
 const SIGILRY_SITE = 'https://sigilry.org';
@@ -56,9 +56,9 @@ export default function SendConnect() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
       {/* ── HERO ── */}
-      <div style={{ borderRadius: '14px', overflow: 'hidden' }}>
+      <div style={{ borderRadius: '20px', overflow: 'hidden' }}>
         <div style={{
-          background: 'linear-gradient(145deg, #0c1416 0%, #122023 35%, #1a3a3f 75%, #1e4a4f 100%)',
+          background: '#1A1A1A',
           padding: '44px 36px 40px',
           position: 'relative',
           overflow: 'hidden',
@@ -76,7 +76,7 @@ export default function SendConnect() {
             <div style={{ fontSize: '32px', fontWeight: 700, color: '#FFF', lineHeight: 1.15, letterSpacing: '-1px', marginBottom: '14px' }}>
               Canton Network, in your browser.
             </div>
-            <div style={{ fontSize: '15px', color: '#9aaaad', lineHeight: 1.6, marginBottom: '24px', maxWidth: '520px' }}>
+            <div style={{ fontSize: '15px', color: '#A6A6A6', lineHeight: 1.6, marginBottom: '24px', maxWidth: '520px' }}>
               The browser extension that connects you to Canton dApps. Install in seconds. Sign with a passkey. No seed phrases.
             </div>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -86,7 +86,7 @@ export default function SendConnect() {
                 rel="noopener noreferrer"
                 style={{
                   background: '#40FB50',
-                  color: '#0c1416',
+                  color: '#1A1A1A',
                   fontWeight: 700,
                   fontSize: '14px',
                   padding: '12px 22px',
@@ -122,26 +122,26 @@ export default function SendConnect() {
 
         {/* Three identity tiles */}
         <div className="responsive-3col-tight">
-          <div style={{ background: '#171f22', padding: '22px 26px' }}>
-            <div style={{ ...LABEL, color: '#4a5c5f' }}>Standard</div>
+          <div style={{ background: '#1A1A1A', padding: '22px 26px' }}>
+            <div style={{ ...LABEL, color: '#4D4D4D' }}>Standard</div>
             <div style={{ fontFamily: MONO, fontSize: '20px', fontWeight: 700, color: '#FFF', letterSpacing: '-0.3px', marginTop: '8px' }}>
               CIP-103
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>window.canton provider</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>window.canton provider</div>
           </div>
-          <div style={{ background: '#171f22', padding: '22px 26px' }}>
-            <div style={{ ...LABEL, color: '#4a5c5f' }}>Signing</div>
+          <div style={{ background: '#1A1A1A', padding: '22px 26px' }}>
+            <div style={{ ...LABEL, color: '#4D4D4D' }}>Signing</div>
             <div style={{ fontFamily: MONO, fontSize: '20px', fontWeight: 700, color: '#FFF', letterSpacing: '-0.3px', marginTop: '8px' }}>
               Passkey
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>WebAuthn PRF · no seed phrases</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>WebAuthn PRF · no seed phrases</div>
           </div>
-          <div style={{ background: '#171f22', padding: '22px 26px' }}>
-            <div style={{ ...LABEL, color: '#4a5c5f' }}>Browser</div>
+          <div style={{ background: '#1A1A1A', padding: '22px 26px' }}>
+            <div style={{ ...LABEL, color: '#4D4D4D' }}>Browser</div>
             <div style={{ fontFamily: MONO, fontSize: '20px', fontWeight: 700, color: '#40FB50', letterSpacing: '-0.3px', marginTop: '8px' }}>
               Chrome
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>Manifest V3 · Firefox in roadmap</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>Manifest V3 · Firefox in roadmap</div>
           </div>
         </div>
       </div>
@@ -153,7 +153,7 @@ export default function SendConnect() {
             <div style={{ fontFamily: MONO, fontSize: '28px', fontWeight: 800, color: '#e8eaeb', position: 'absolute', top: '14px', right: '18px', lineHeight: 1 }}>
               {step.num}
             </div>
-            <div style={{ fontSize: '15px', fontWeight: 700, color: '#122023', marginBottom: '8px' }}>{step.title}</div>
+            <div style={{ fontSize: '15px', fontWeight: 700, color: '#1A1A1A', marginBottom: '8px' }}>{step.title}</div>
             <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.55, maxWidth: '240px' }}>{step.desc}</div>
           </div>
         ))}
@@ -163,7 +163,7 @@ export default function SendConnect() {
       <div className="responsive-2col">
         {/* Features */}
         <div style={CARD}>
-          <div style={{ background: 'linear-gradient(145deg, #122023 0%, #1a3a3f 100%)', padding: '24px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px' }}>
             <div style={{ ...LABEL, color: '#40FB50', marginBottom: '10px' }}>Core Features</div>
             <div style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', lineHeight: 1.4 }}>
               Built for passkeys, not seed phrases.
@@ -176,7 +176,7 @@ export default function SendConnect() {
                 borderTop: i === 0 ? 'none' : '1px solid #f0f0f0',
                 alignItems: 'baseline',
               }}>
-                <div style={{ fontSize: '12px', fontWeight: 600, color: '#122023', width: '140px', flexShrink: 0 }}>{f.label}</div>
+                <div style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', width: '140px', flexShrink: 0 }}>{f.label}</div>
                 <div style={{ fontSize: '12px', color: '#888', lineHeight: 1.5 }}>{f.detail}</div>
               </div>
             ))}
@@ -185,7 +185,7 @@ export default function SendConnect() {
 
         {/* Live integrations */}
         <div style={CARD}>
-          <div style={{ background: 'linear-gradient(145deg, #122023 0%, #1a3a3f 100%)', padding: '24px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px' }}>
             <div style={{ ...LABEL, color: '#40FB50', marginBottom: '10px' }}>Live Today</div>
             <div style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', lineHeight: 1.4 }}>
               Canton dApps using Send Connect.
@@ -206,12 +206,12 @@ export default function SendConnect() {
                   color: 'inherit',
                 }}
               >
-                <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#1a8a2e', marginBottom: '6px' }}>
+                <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#33C940', marginBottom: '6px' }}>
                   {item.tag}
                 </div>
-                <div style={{ fontSize: '14px', fontWeight: 700, color: '#122023', marginBottom: '4px' }}>{item.name}</div>
+                <div style={{ fontSize: '14px', fontWeight: 700, color: '#1A1A1A', marginBottom: '4px' }}>{item.name}</div>
                 <div style={{ fontSize: '12px', color: '#888', lineHeight: 1.5, marginBottom: '6px' }}>{item.desc}</div>
-                <div style={{ fontSize: '11px', fontWeight: 600, color: '#1a8a2e' }}>
+                <div style={{ fontSize: '11px', fontWeight: 600, color: '#33C940' }}>
                   {item.host} →
                 </div>
               </a>
@@ -222,21 +222,21 @@ export default function SendConnect() {
 
       {/* ── DEVELOPERS ── */}
       <div id="developers" style={{ ...CARD, overflow: 'hidden' }}>
-        <div style={{ background: 'linear-gradient(145deg, #0c1416 0%, #122023 50%, #1a3a3f 100%)', padding: '26px 32px' }}>
+        <div style={{ background: '#1A1A1A', padding: '26px 32px' }}>
           <div style={{ ...LABEL, color: '#40FB50', marginBottom: '8px' }}>For Developers</div>
           <div style={{ fontSize: '22px', fontWeight: 700, color: '#FFF', lineHeight: 1.3, marginBottom: '8px' }}>
             Integrate in an afternoon.
           </div>
-          <div style={{ fontSize: '14px', color: '#9aaaad', lineHeight: 1.55, maxWidth: '560px' }}>
+          <div style={{ fontSize: '14px', color: '#A6A6A6', lineHeight: 1.55, maxWidth: '560px' }}>
             <code style={{ fontFamily: MONO, background: 'rgba(255,255,255,0.08)', padding: '1px 6px', borderRadius: '4px', fontSize: '12px', color: '#FFF' }}>@sigilry/react</code> gives you wagmi-style hooks for Canton — connect, sign, submit commands, and stream ledger updates. The underlying <code style={{ fontFamily: MONO, background: 'rgba(255,255,255,0.08)', padding: '1px 6px', borderRadius: '4px', fontSize: '12px', color: '#FFF' }}>@sigilry/dapp</code> package ships the typed CIP-103 provider, transport, and Zod schemas.
           </div>
         </div>
 
         <div style={{ padding: '20px 24px 24px' }}>
           {/* Step 1: Provider wrap */}
-          <div style={{ ...LABEL, marginBottom: '8px', color: '#1a8a2e' }}>1. Wrap your app</div>
+          <div style={{ ...LABEL, marginBottom: '8px', color: '#33C940' }}>1. Wrap your app</div>
           <pre style={{
-            background: '#0c1416',
+            background: '#1A1A1A',
             borderRadius: '10px',
             padding: '16px 20px',
             margin: '0 0 14px 0',
@@ -253,9 +253,9 @@ export default function SendConnect() {
           </pre>
 
           {/* Step 2: Connect + sign */}
-          <div style={{ ...LABEL, marginBottom: '8px', color: '#1a8a2e' }}>2. Connect, sign, submit</div>
+          <div style={{ ...LABEL, marginBottom: '8px', color: '#33C940' }}>2. Connect, sign, submit</div>
           <pre style={{
-            background: '#0c1416',
+            background: '#1A1A1A',
             borderRadius: '10px',
             padding: '16px 20px',
             margin: '0 0 18px 0',
@@ -277,9 +277,9 @@ export default function SendConnect() {
               {methods.map((m) => (
                 <div key={m.name} style={{
                   background: '#fafafa', borderRadius: '8px', padding: '10px 14px',
-                  borderLeft: '3px solid #1a8a2e',
+                  borderLeft: '3px solid #33C940',
                 }}>
-                  <div style={{ fontFamily: MONO, fontSize: '12px', fontWeight: 700, color: '#122023', marginBottom: '2px' }}>{m.name}</div>
+                  <div style={{ fontFamily: MONO, fontSize: '12px', fontWeight: 700, color: '#1A1A1A', marginBottom: '2px' }}>{m.name}</div>
                   <div style={{ fontSize: '11px', color: '#888', lineHeight: 1.45 }}>{m.desc}</div>
                 </div>
               ))}
@@ -292,7 +292,7 @@ export default function SendConnect() {
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                background: '#122023',
+                background: '#1A1A1A',
                 color: '#FFF',
                 fontWeight: 600,
                 fontSize: '13px',
@@ -311,8 +311,8 @@ export default function SendConnect() {
               rel="noopener noreferrer"
               style={{
                 background: '#FFF',
-                color: '#122023',
-                border: '1px solid #E0E0E0',
+                color: '#1A1A1A',
+                border: '1px solid #EDEDED',
                 fontWeight: 600,
                 fontSize: '13px',
                 padding: '11px 20px',
@@ -330,8 +330,8 @@ export default function SendConnect() {
               rel="noopener noreferrer"
               style={{
                 background: '#FFF',
-                color: '#122023',
-                border: '1px solid #E0E0E0',
+                color: '#1A1A1A',
+                border: '1px solid #EDEDED',
                 fontWeight: 600,
                 fontSize: '13px',
                 padding: '11px 20px',
@@ -346,7 +346,7 @@ export default function SendConnect() {
             <a
               href="mailto:builders@send.it"
               style={{
-                color: '#1a8a2e',
+                color: '#33C940',
                 fontWeight: 600,
                 fontSize: '13px',
                 padding: '11px 8px',
@@ -360,19 +360,19 @@ export default function SendConnect() {
       </div>
 
       {/* ── SIGILRY CALLOUT ── */}
-      <div style={{ ...CARD, padding: '24px 28px', borderLeft: '4px solid #1a8a2e' }}>
+      <div style={{ ...CARD, padding: '24px 28px', borderLeft: '4px solid #33C940' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '20px', flexWrap: 'wrap' }}>
           <div style={{ flex: 1, minWidth: '240px' }}>
             <div style={{ ...LABEL, marginBottom: '8px' }}>Open Standards · Sigilry</div>
-            <div style={{ fontSize: '15px', fontWeight: 700, color: '#122023', marginBottom: '6px' }}>
+            <div style={{ fontSize: '15px', fontWeight: 700, color: '#1A1A1A', marginBottom: '6px' }}>
               The RPC and schemas are open source.
             </div>
             <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.6 }}>
-              The window.canton standard, message schemas, and developer SDK live under <a href={SIGILRY_SITE} target="_blank" rel="noopener noreferrer" style={{ color: '#122023', fontWeight: 600, textDecoration: 'none', borderBottom: '1px solid #122023' }}>Sigilry</a> — neutral, open-source, and usable by any Canton wallet. Send Connect is one implementation. Sigilry is the standard.
+              The window.canton standard, message schemas, and developer SDK live under <a href={SIGILRY_SITE} target="_blank" rel="noopener noreferrer" style={{ color: '#1A1A1A', fontWeight: 600, textDecoration: 'none', borderBottom: '1px solid #1A1A1A' }}>Sigilry</a> — neutral, open-source, and usable by any Canton wallet. Send Connect is one implementation. Sigilry is the standard.
             </div>
           </div>
           <a href={SIGILRY_SITE} target="_blank" rel="noopener noreferrer" style={{
-            fontSize: '12px', fontWeight: 600, color: '#1a8a2e',
+            fontSize: '12px', fontWeight: 600, color: '#33C940',
             textDecoration: 'none', whiteSpace: 'nowrap',
             display: 'inline-flex', alignItems: 'center', gap: '4px',
           }}>

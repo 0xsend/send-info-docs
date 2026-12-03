@@ -3,14 +3,14 @@
 const MONO = '"DM Mono", monospace';
 
 const pairs = [
-  { base: 'CC', quote: 'CUSD', baseLabel: 'Canton Coin', quoteLabel: 'CUSD Stablecoin', type: 'Volatile / Stable', baseColor: '#1a8a2e', quoteColor: '#122023' },
-  { base: 'CC', quote: 'USDCx', baseLabel: 'Canton Coin', quoteLabel: 'Bridged USDC', type: 'Volatile / Stable', baseColor: '#1a8a2e', quoteColor: '#2aaa3e' },
-  { base: 'USDCx', quote: 'CUSD', baseLabel: 'Bridged USDC', quoteLabel: 'CUSD Stablecoin', type: 'Stable / Stable', baseColor: '#2aaa3e', quoteColor: '#122023' },
+  { base: 'CC', quote: 'CUSD', baseLabel: 'Canton Coin', quoteLabel: 'CUSD Stablecoin', type: 'Volatile / Stable', baseColor: '#33C940', quoteColor: '#1A1A1A' },
+  { base: 'CC', quote: 'USDCx', baseLabel: 'Canton Coin', quoteLabel: 'Bridged USDC', type: 'Volatile / Stable', baseColor: '#33C940', quoteColor: '#33C940' },
+  { base: 'USDCx', quote: 'CUSD', baseLabel: 'Bridged USDC', quoteLabel: 'CUSD Stablecoin', type: 'Stable / Stable', baseColor: '#33C940', quoteColor: '#1A1A1A' },
 ];
 
 export default function LiquidityPairs() {
   return (
-    <div style={{ background: '#FFF', borderRadius: '12px', border: '1px solid #E0E0E0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
+    <div style={{ background: '#FFF', borderRadius: '20px', border: '1px solid #EDEDED', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
       {pairs.map((pair, i) => (
         <div key={`${pair.base}-${pair.quote}`} style={{
           display: 'flex',
@@ -27,7 +27,7 @@ export default function LiquidityPairs() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span style={{ fontFamily: MONO, fontSize: '11px', color: '#999' }}>{pair.type}</span>
-            <span style={{ fontFamily: MONO, fontSize: '10px', fontWeight: 600, color: '#1a8a2e', background: '#e8f5e9', padding: '2px 7px', borderRadius: '4px' }}>Live</span>
+            <span style={{ fontFamily: MONO, fontSize: '10px', fontWeight: 600, color: '#33C940', background: '#e8f5e9', padding: '2px 7px', borderRadius: '4px' }}>Live</span>
           </div>
         </div>
       ))}

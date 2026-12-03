@@ -24,10 +24,10 @@ const fundData = {
 };
 
 const allocations = [
-  { label: 'CUSD Adoption & Partnerships', pct: 40, color: '#1a8a2e', desc: 'Integration grants for projects adopting CUSD' },
-  { label: 'Pool Party Liquidity', pct: 25, color: '#2aaa3e', desc: 'Deepen CUSD trading pairs on Pool Party' },
-  { label: 'Builder Grants', pct: 20, color: '#4a5c5f', desc: 'Fund developers building on Canton' },
-  { label: 'Strategic Reserve', pct: 15, color: '#6b7c7f', desc: 'Partnerships and future programs' },
+  { label: 'CUSD Adoption & Partnerships', pct: 40, color: '#33C940', desc: 'Integration grants for projects adopting CUSD' },
+  { label: 'Pool Party Liquidity', pct: 25, color: '#33C940', desc: 'Deepen CUSD trading pairs on Pool Party' },
+  { label: 'Builder Grants', pct: 20, color: '#4D4D4D', desc: 'Fund developers building on Canton' },
+  { label: 'Strategic Reserve', pct: 15, color: '#808080', desc: 'Partnerships and future programs' },
 ];
 
 const cusdFeatures = [
@@ -55,49 +55,49 @@ export default function EcosystemFund() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
       {/* ── HERO ── */}
-      <div style={{ borderRadius: '14px', overflow: 'hidden' }}>
+      <div style={{ borderRadius: '20px', overflow: 'hidden' }}>
         {/* Title bar */}
         <div style={{
-          background: 'linear-gradient(145deg, #122023 0%, #1a3a3f 60%, #1e4a4f 100%)',
+          background: '#1A1A1A',
           padding: '32px 36px',
         }}>
           <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '3px', textTransform: 'uppercase', color: '#40FB50', marginBottom: '6px' }}>
             CUSD Ecosystem Fund
           </div>
-          <div style={{ fontSize: '13px', color: '#6b7c7f', lineHeight: 1.6, maxWidth: '420px' }}>
+          <div style={{ fontSize: '13px', color: '#808080', lineHeight: 1.6, maxWidth: '420px' }}>
             Revenue from CUSD reserve economics, converted to $CC and deployed to grow the Canton ecosystem.
           </div>
-          <div style={{ fontSize: '11px', color: '#4a5c5f', marginTop: '10px' }}>{fundData.lastUpdated}</div>
+          <div style={{ fontSize: '11px', color: '#4D4D4D', marginTop: '10px' }}>{fundData.lastUpdated}</div>
         </div>
 
         {/* Three lifecycle metrics */}
         <div className="responsive-3col-tight">
-          <div style={{ background: '#171f22', padding: '24px 28px' }}>
-            <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#4a5c5f', marginBottom: '8px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px 28px' }}>
+            <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#4D4D4D', marginBottom: '8px' }}>
               Yield Earned
             </div>
             <div style={{ fontFamily: '"DM Mono", monospace', fontSize: '24px', fontWeight: 700, color: '#FFF', letterSpacing: '-0.5px' }}>
               {fmt(fundData.yieldEarned)}
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>via Brale · 90% revenue share</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>via Brale · 90% revenue share</div>
           </div>
-          <div style={{ background: '#171f22', padding: '24px 28px' }}>
-            <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#4a5c5f', marginBottom: '8px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px 28px' }}>
+            <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#4D4D4D', marginBottom: '8px' }}>
               CC Acquired
             </div>
             <div style={{ fontFamily: '"DM Mono", monospace', fontSize: '24px', fontWeight: 700, color: '#40FB50', letterSpacing: '-0.5px' }}>
               {fundData.ccAcquired.toLocaleString()}
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>via Pool Party</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>via Pool Party</div>
           </div>
-          <div style={{ background: '#171f22', padding: '24px 28px' }}>
-            <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#4a5c5f', marginBottom: '8px' }}>
+          <div style={{ background: '#1A1A1A', padding: '24px 28px' }}>
+            <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#4D4D4D', marginBottom: '8px' }}>
               CC Deployed
             </div>
             <div style={{ fontFamily: '"DM Mono", monospace', fontSize: '24px', fontWeight: 700, color: '#FFF', letterSpacing: '-0.5px' }}>
               {fundData.ccDeployed > 0 ? fundData.ccDeployed.toLocaleString() : '—'}
             </div>
-            <div style={{ fontSize: '10px', color: '#4a5c5f', marginTop: '4px' }}>grants & incentives</div>
+            <div style={{ fontSize: '10px', color: '#4D4D4D', marginTop: '4px' }}>grants & incentives</div>
           </div>
         </div>
       </div>
@@ -107,16 +107,16 @@ export default function EcosystemFund() {
         {steps.map((step) => (
           <div key={step.num} style={{
             background: '#FFF',
-            borderRadius: '12px',
+            borderRadius: '20px',
             padding: '24px 22px',
-            border: '1px solid #E0E0E0',
+            border: '1px solid #EDEDED',
             boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
             position: 'relative',
           }}>
             <div style={{ fontFamily: 'monospace', fontSize: '28px', fontWeight: 800, color: '#e8eaeb', position: 'absolute', top: '14px', right: '18px', lineHeight: 1 }}>
               {step.num}
             </div>
-            <div style={{ fontSize: '15px', fontWeight: 700, color: '#122023', marginBottom: '8px' }}>
+            <div style={{ fontSize: '15px', fontWeight: 700, color: '#1A1A1A', marginBottom: '8px' }}>
               {step.title}
             </div>
             <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.5, maxWidth: '240px' }}>
@@ -131,9 +131,9 @@ export default function EcosystemFund() {
         {/* Allocation */}
         <div style={{
           background: '#FFF',
-          borderRadius: '12px',
+          borderRadius: '20px',
           padding: '24px',
-          border: '1px solid #E0E0E0',
+          border: '1px solid #EDEDED',
           boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
         }}>
           <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#999', marginBottom: '16px' }}>
@@ -178,7 +178,7 @@ export default function EcosystemFund() {
                 {a.pct}%
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: '13px', fontWeight: 600, color: '#122023' }}>{a.label}</div>
+                <div style={{ fontSize: '13px', fontWeight: 600, color: '#1A1A1A' }}>{a.label}</div>
                 <div style={{ fontSize: '11px', color: '#888', marginTop: '2px' }}>{a.desc}</div>
               </div>
             </div>
@@ -192,13 +192,13 @@ export default function EcosystemFund() {
         {/* Why CUSD */}
         <div style={{
           background: '#FFF',
-          borderRadius: '12px',
-          border: '1px solid #E0E0E0',
+          borderRadius: '20px',
+          border: '1px solid #EDEDED',
           boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
           overflow: 'hidden',
         }}>
           <div style={{
-            background: 'linear-gradient(145deg, #122023 0%, #1a3a3f 100%)',
+            background: '#1A1A1A',
             padding: '24px',
           }}>
             <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#40FB50', marginBottom: '10px' }}>
@@ -207,7 +207,7 @@ export default function EcosystemFund() {
             <div style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', lineHeight: 1.4 }}>
               Privacy-first stablecoin for Canton Network
             </div>
-            <div style={{ fontSize: '12px', color: '#6b7c7f', marginTop: '8px', lineHeight: 1.6 }}>
+            <div style={{ fontSize: '12px', color: '#808080', marginTop: '8px', lineHeight: 1.6 }}>
               Issued by Brale with KYC/AML compliance, backed 1:1 with USD-denominated reserves.
             </div>
           </div>
@@ -220,7 +220,7 @@ export default function EcosystemFund() {
                 borderTop: i === 0 ? 'none' : '1px solid #f0f0f0',
                 alignItems: 'baseline',
               }}>
-                <div style={{ fontSize: '12px', fontWeight: 600, color: '#122023', width: '140px', flexShrink: 0 }}>{f.label}</div>
+                <div style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', width: '140px', flexShrink: 0 }}>{f.label}</div>
                 <div style={{ fontSize: '12px', color: '#888', lineHeight: 1.5 }}>{f.detail}</div>
               </div>
             ))}
@@ -232,15 +232,15 @@ export default function EcosystemFund() {
       <div className="responsive-2col">
         <div style={{
           background: '#FFF',
-          borderRadius: '12px',
+          borderRadius: '20px',
           padding: '24px',
-          border: '1px solid #E0E0E0',
+          border: '1px solid #EDEDED',
           boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
         }}>
           <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#999', marginBottom: '14px' }}>
             Integration Grants
           </div>
-          <div style={{ fontSize: '15px', fontWeight: 600, color: '#122023', marginBottom: '8px' }}>
+          <div style={{ fontSize: '15px', fontWeight: 600, color: '#1A1A1A', marginBottom: '8px' }}>
             Build with CUSD
           </div>
           <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.6 }}>
@@ -249,15 +249,15 @@ export default function EcosystemFund() {
         </div>
         <div style={{
           background: '#FFF',
-          borderRadius: '12px',
+          borderRadius: '20px',
           padding: '24px',
-          border: '1px solid #E0E0E0',
+          border: '1px solid #EDEDED',
           boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
         }}>
           <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#999', marginBottom: '14px' }}>
             Early Access
           </div>
-          <div style={{ fontSize: '15px', fontWeight: 600, color: '#122023', marginBottom: '8px' }}>
+          <div style={{ fontSize: '15px', fontWeight: 600, color: '#1A1A1A', marginBottom: '8px' }}>
             Ship first on Canton
           </div>
           <div style={{ fontSize: '13px', color: '#666', lineHeight: 1.6 }}>
@@ -269,9 +269,9 @@ export default function EcosystemFund() {
       {/* ── TRANSPARENCY ── */}
       <div style={{
         background: '#FFF',
-        borderRadius: '12px',
+        borderRadius: '20px',
         padding: '24px',
-        border: '1px solid #E0E0E0',
+        border: '1px solid #EDEDED',
         boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
       }}>
         <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#999', marginBottom: '20px' }}>
@@ -281,11 +281,11 @@ export default function EcosystemFund() {
         <div className="responsive-3col" style={{ marginBottom: '24px' }}>
           <div>
             <div style={{ fontSize: '12px', color: '#999', marginBottom: '4px' }}>Multisig</div>
-            <div style={{ fontSize: '14px', fontWeight: 600, color: '#122023' }}>CUSD Ecosystem Fund</div>
+            <div style={{ fontSize: '14px', fontWeight: 600, color: '#1A1A1A' }}>CUSD Ecosystem Fund</div>
           </div>
           <div>
             <div style={{ fontSize: '12px', color: '#999', marginBottom: '4px' }}>Network</div>
-            <div style={{ fontSize: '14px', fontWeight: 600, color: '#122023' }}>Canton Network</div>
+            <div style={{ fontSize: '14px', fontWeight: 600, color: '#1A1A1A' }}>Canton Network</div>
           </div>
           <div>
             <div style={{ fontSize: '12px', color: '#999', marginBottom: '4px' }}>Address</div>
@@ -294,7 +294,7 @@ export default function EcosystemFund() {
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                fontSize: '12px', fontWeight: 500, color: '#1a8a2e',
+                fontSize: '12px', fontWeight: 500, color: '#33C940',
                 fontFamily: '"DM Mono", monospace', textDecoration: 'none',
                 display: 'inline-flex', alignItems: 'center', gap: '4px',
               }}
@@ -308,7 +308,7 @@ export default function EcosystemFund() {
         </div>
 
         <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: '20px' }}>
-          <div style={{ fontSize: '13px', fontWeight: 600, color: '#122023', marginBottom: '12px' }}>Acquisition History</div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#1A1A1A', marginBottom: '12px' }}>Acquisition History</div>
           <div className="responsive-table-wrapper" style={{ borderRadius: '8px', overflow: 'hidden', border: '1px solid #f0f0f0' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
@@ -340,20 +340,20 @@ export default function EcosystemFund() {
                   const avgPrice = a.cusdSpent / a.ccAcquired;
                   return (
                     <tr key={a.date}>
-                      <td style={{ padding: '12px 14px', fontSize: '13px', fontWeight: 600, color: '#122023', fontFamily: '"DM Mono", monospace', whiteSpace: 'nowrap' }}>{a.date}</td>
-                      <td style={{ padding: '12px 14px', fontSize: '13px', color: '#122023', textAlign: 'right', fontFamily: '"DM Mono", monospace', whiteSpace: 'nowrap' }}>{fmt(a.cusdSpent)}</td>
-                      <td style={{ padding: '12px 14px', fontSize: '13px', fontWeight: 600, color: '#122023', textAlign: 'right', fontFamily: '"DM Mono", monospace', whiteSpace: 'nowrap' }}>{a.ccAcquired.toLocaleString()}</td>
+                      <td style={{ padding: '12px 14px', fontSize: '13px', fontWeight: 600, color: '#1A1A1A', fontFamily: '"DM Mono", monospace', whiteSpace: 'nowrap' }}>{a.date}</td>
+                      <td style={{ padding: '12px 14px', fontSize: '13px', color: '#1A1A1A', textAlign: 'right', fontFamily: '"DM Mono", monospace', whiteSpace: 'nowrap' }}>{fmt(a.cusdSpent)}</td>
+                      <td style={{ padding: '12px 14px', fontSize: '13px', fontWeight: 600, color: '#1A1A1A', textAlign: 'right', fontFamily: '"DM Mono", monospace', whiteSpace: 'nowrap' }}>{a.ccAcquired.toLocaleString()}</td>
                       <td style={{ padding: '12px 14px', fontSize: '13px', color: '#888', textAlign: 'right', fontFamily: '"DM Mono", monospace', whiteSpace: 'nowrap' }}>${avgPrice.toFixed(4)}</td>
                     </tr>
                   );
                 })}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#122023' }}>
+                <tr style={{ background: '#1A1A1A' }}>
                   <td style={{ padding: '12px 14px', fontSize: '11px', fontWeight: 700, color: '#40FB50', fontFamily: '"DM Mono", monospace' }}>TOTAL</td>
                   <td style={{ padding: '12px 14px', fontSize: '12px', fontWeight: 600, color: '#FFF', textAlign: 'right', fontFamily: '"DM Mono", monospace', whiteSpace: 'nowrap' }}>{fmt(fundData.cusdSpent)}</td>
                   <td style={{ padding: '12px 14px', fontSize: '12px', fontWeight: 700, color: '#40FB50', textAlign: 'right', fontFamily: '"DM Mono", monospace', whiteSpace: 'nowrap' }}>{fundData.ccAcquired.toLocaleString()}</td>
-                  <td style={{ padding: '12px 14px', fontSize: '12px', color: '#6b7c7f', textAlign: 'right', fontFamily: '"DM Mono", monospace', whiteSpace: 'nowrap' }}>${(fundData.cusdSpent / fundData.ccAcquired).toFixed(4)}</td>
+                  <td style={{ padding: '12px 14px', fontSize: '12px', color: '#808080', textAlign: 'right', fontFamily: '"DM Mono", monospace', whiteSpace: 'nowrap' }}>${(fundData.cusdSpent / fundData.ccAcquired).toFixed(4)}</td>
                 </tr>
               </tfoot>
             </table>
@@ -361,7 +361,7 @@ export default function EcosystemFund() {
         </div>
 
         <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: '20px', marginTop: '20px' }}>
-          <div style={{ fontSize: '13px', fontWeight: 600, color: '#122023', marginBottom: '12px' }}>Revenue Sources</div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#1A1A1A', marginBottom: '12px' }}>Revenue Sources</div>
           {[
             { source: 'CUSD Reserve Yield', detail: '90% of reserve economics from CUSD outstanding', via: 'Brale', freq: 'Monthly' },
           ].map((r, i) => (
@@ -372,13 +372,13 @@ export default function EcosystemFund() {
               borderTop: i === 0 ? 'none' : '1px solid #f0f0f0',
               gap: '16px',
             }}>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#122023', width: '160px', flexShrink: 0 }}>{r.source}</div>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: '#1A1A1A', width: '160px', flexShrink: 0 }}>{r.source}</div>
               <div style={{ fontSize: '12px', color: '#888', flex: 1 }}>{r.detail}</div>
               <div style={{ fontSize: '11px', color: '#aaa', fontFamily: 'monospace', flexShrink: 0 }}>{r.freq}</div>
             </div>
           ))}
           <div style={{ fontSize: '12px', color: '#888', marginTop: '12px' }}>
-            For monthly breakdowns, see the <a href="/docs/cusd-stablecoin/reserves-report" style={{ color: '#1a8a2e', textDecoration: 'none', fontWeight: 500 }}>Reserves Report</a> page.
+            For monthly breakdowns, see the <a href="/docs/cusd-stablecoin/reserves-report" style={{ color: '#33C940', textDecoration: 'none', fontWeight: 500 }}>Reserves Report</a> page.
           </div>
         </div>
 
@@ -400,7 +400,7 @@ export default function EcosystemFund() {
       {/* ── DISCLAIMER ── */}
       <div style={{
         background: '#fafafa',
-        borderRadius: '12px',
+        borderRadius: '20px',
         padding: '20px 24px',
         fontSize: '11px',
         color: '#999',

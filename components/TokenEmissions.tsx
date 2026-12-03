@@ -16,8 +16,8 @@ const tokenData = {
     { name: 'Treasury', allocation: 200_000_000, remaining: 204_463_040, color: '#0F766E' },
     { name: 'Exchange Listings', allocation: 200_000_000, remaining: 110_000_000, color: '#6D28D9' },
     { name: 'Team', allocation: 100_000_000, remaining: 50_575_000, color: '#374151' },
-    { name: 'Contributors', allocation: 100_000_000, remaining: 57_970_000, color: '#6b7c7f' },
-    { name: 'Liquidity', allocation: 100_000_000, remaining: 0, color: '#9aaaad' },
+    { name: 'Contributors', allocation: 100_000_000, remaining: 57_970_000, color: '#808080' },
+    { name: 'Liquidity', allocation: 100_000_000, remaining: 0, color: '#A6A6A6' },
   ],
 
   quarterlyData: [
@@ -67,17 +67,17 @@ const theme = {
   bg: '#FAFAFA',            // subtle off-white canvas
   bgTint: '#F5F5F5',
   cardBg: '#FFFFFF',
-  cardBorder: '#E0E0E0',    // Send card border
+  cardBorder: '#EDEDED',    // Send card border
   cardShadow: '0 2px 8px rgba(18,32,35,0.04)',
 
-  text: '#122023',          // Send blackGreen
-  textSecondary: '#6b7c7f', // Send slate
-  textDim: '#9aaaad',       // Send light slate
+  text: '#1A1A1A',          // Send blackGreen
+  textSecondary: '#808080', // Send slate
+  textDim: '#A6A6A6',       // Send light slate
   textFaint: '#c9d1d3',
   hairline: '#F0F0F0',
-  hairlineStrong: '#E0E0E0',
+  hairlineStrong: '#EDEDED',
 
-  brand: '#1a8a2e',                        // Send dark green (readable on white)
+  brand: '#33C940',                        // Send dark green (readable on white)
   brandNeon: '#40FB50',                    // reserved for tooltips on dark strips
   brandSoft: 'rgba(26,138,46,0.18)',
   brandBg: 'rgba(26,138,46,0.06)',
@@ -127,8 +127,7 @@ function WikiStyles() {
         font-family: ${theme.mono};
         font-size: 11px;
         font-weight: 400;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
+        letter-spacing: 0;
         color: ${theme.textDim};
       }
       .we-display {
@@ -255,7 +254,7 @@ function WikiStyles() {
       .we-alloc-item__idx {
         font-family: ${theme.mono};
         font-size: 12px;
-        letter-spacing: 0.18em;
+        letter-spacing: 0;
         color: ${theme.textDim};
         font-variant-numeric: tabular-nums;
       }
