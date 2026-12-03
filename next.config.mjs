@@ -74,6 +74,21 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/docs/pool-party/:path*',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/docs/pool-party',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/docs/miscellaneous/roadmap',
+        destination: '/docs/miscellaneous/shipped',
+        permanent: true,
+      },
+      {
         source: '/docs/legal/licenses',
         destination: '/docs/legal/disclaimer',
         permanent: true,
@@ -116,16 +131,6 @@ const nextConfig = {
       {
         source: '/docs/miscellaneous/glossary',
         destination: '/docs/miscellaneous',
-        permanent: true,
-      },
-      {
-        source: '/docs/pool-party/how-it-works',
-        destination: '/docs/pool-party',
-        permanent: true,
-      },
-      {
-        source: '/docs/pool-party/rewards',
-        destination: '/docs/pool-party',
         permanent: true,
       },
     ];

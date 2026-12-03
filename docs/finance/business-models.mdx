@@ -1,3 +1,21 @@
 # Business Models
 
-<BusinessModels />
+How Send earns money. Each product has its own multisig, so revenue can be tracked by source.
+
+## Fees
+
+<Rows items={[
+  { label: 'Earn', detail: '6–8% rake on yield from staking and liquidity provision', aside: 'Multisig', href: 'https://basescan.org/address/0x65049C4B8e970F5bcCDAE8E141AA06346833CeC4' },
+  { label: 'Sendtags', detail: '4–32 USDC flat fee for a Sendtag, a readable username people can pay', aside: 'Multisig', href: 'https://basescan.org/address/0x71fa02bb11e4b119bEDbeeD2f119F62048245301' },
+  { label: 'Trades', detail: '0.75% per trade within Send', aside: 'Multisig', href: 'https://basescan.org/address/0x17D46f667B0e4156238645536c344d010FC099d7' },
+]} />
+
+## Where the money goes
+
+<Steps items={[
+  { title: 'Activity in Send', desc: 'People use Earn, Sendtags and Trades.' },
+  { title: 'Product multisigs', desc: "Each product's fees collect in its own multisig." },
+  { title: 'Treasury', desc: 'Revenue moves to the Treasury multisig on the 1st of each month.' },
+]} />
+
+See the monthly figures on the [Revenue](/docs/finance/revenue) page.

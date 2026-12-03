@@ -24,20 +24,16 @@ export async function generateMetadata({ params }) {
     },
     'send-mobile-apps': {
       image: '/img/sendmobileapps-opengraph.png',
-      title: 'Send Info Docs – Your global wallet',
-      description: 'Learn how Send delivers fast, private peer-to-peer transfers.'
+      title: 'Send Info Docs – The money app',
+      description: 'Send helps you move, track, save and invest your money, all in one app.'
     },
     'send-safe': {
       title: 'Send Safe Info Docs – Secure account access for Canton',
-      description: 'Understand passkeys, privacy, and workflows for the Send Safe.'
+      description: 'Passkeys, shared approvals and everyday use of Send Safe.'
     },
     'send-connect': {
       title: 'Send Connect Info Docs – Browser wallet for Canton dApps',
       description: 'Install the Send Connect extension to connect your Send Safe to Canton dApps with passkeys.'
-    },
-    'pool-party': {
-      title: 'Pool Party Info Docs – Confidential AMM on Canton',
-      description: 'Explore Pool Party, the confidential automated market maker on Canton Network.'
     },
     'asset-relayer': {
       title: 'Asset Relayer Info Docs – Base ↔ Canton Bridge',
@@ -45,8 +41,8 @@ export async function generateMetadata({ params }) {
     },
     'cusd-stablecoin': {
       image: '/img/cusd-opengraph.png',
-      title: 'CUSD Info Docs – Privacy-Native Stablecoin',
-      description: 'See how CUSD keeps balances private while remaining fully collateralized.'
+      title: 'CUSD Info Docs – Dollar Stablecoin on Canton',
+      description: 'How CUSD works, who issues it and how it is backed 1:1 by US dollar reserves.'
     },
     'finance': {
       title: 'Send Finance Info Docs – Revenue & Funding',
@@ -54,7 +50,7 @@ export async function generateMetadata({ params }) {
     },
     'miscellaneous': {
       title: 'Send Info Docs – Additional Resources',
-      description: 'Browse the roadmap, brand assets, and other helpful links.'
+      description: 'What we\'ve shipped, plus Send logos and brand assets.'
     },
     'legal': {
       title: 'Send Info Docs – Legal & Policies',
@@ -69,7 +65,6 @@ export async function generateMetadata({ params }) {
       'send-mobile-apps': 'Send',
       'send-safe': 'Send Safe',
       'send-connect': 'Send Connect',
-      'pool-party': 'Pool Party',
       'asset-relayer': 'Asset Relayer',
       'cusd-stablecoin': 'CUSD Stablecoin',
       'finance': 'Finance',
@@ -129,7 +124,6 @@ export default async function DocPage({ params }) {
       'send-mobile-apps': 'Send',
       'send-safe': 'Send Safe',
       'send-connect': 'Send Connect',
-      'pool-party': 'Pool Party',
       'asset-relayer': 'Asset Relayer',
       'cusd-stablecoin': 'CUSD Stablecoin',
       'finance': 'Finance',

@@ -41,15 +41,6 @@ const sectionIcons = {
     />
   ),
   'send-connect': <SidebarIcon name="extension" />,
-  'pool-party': (
-    <Image
-      src="/img/PoolParty_Icon.png"
-      alt=""
-      width={20}
-      height={20}
-      className="sidebar-section-icon-image"
-    />
-  ),
   'cusd-stablecoin': (
     <Image
       src="/img/cusdstablecoin.jpg"
@@ -80,7 +71,6 @@ const sectionLabels = {
   'features': 'Features',
   'send-safe': 'Send Safe',
   'send-connect': 'Send Connect',
-  'pool-party': 'Pool Party DEX',
   'asset-relayer': 'Asset Relayer',
   'cusd-stablecoin': 'CUSD Stablecoin',
   'finance': 'Finance',
@@ -112,7 +102,6 @@ export default function SidebarNav({ treeData, isMobileOpen = false, onClose }) 
     'send-token',
     'send-safe',
     'send-connect',
-    'pool-party',
     'asset-relayer',
     'cusd-stablecoin',
     'finance',

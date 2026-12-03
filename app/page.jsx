@@ -2,7 +2,7 @@ import DocsLayout from '../components/DocsLayout';
 import { buildSidebarTree } from '../lib/md';
 
 export const metadata = {
-  description: 'Explore Send’s core concepts, products, and roadmap from one home.',
+  description: 'Everything about Send in one place: the app, the network behind it, and the numbers.',
   openGraph: {
     title: 'Send Docs – Welcome Hub',
     images: [{ url: '/img/welcome-opengraph.png' }]

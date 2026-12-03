@@ -5,4 +5,51 @@ title: Ecosystem Fund
 
 # CUSD Ecosystem Fund
 
-<EcosystemFund />
+Revenue from CUSD reserves is converted to $CC and used to grow the Canton ecosystem.
+
+<FundStats />
+
+## How it works
+
+<Steps items={[
+  { title: 'Collect', desc: 'CUSD reserve yield is collected monthly through Brale.' },
+  { title: 'Buy', desc: 'The yield is used to buy $CC periodically.' },
+  { title: 'Deploy', desc: '$CC goes to grants and programs that grow CUSD and Canton.' },
+]} />
+
+## Planned allocation
+
+<Split items={[
+  { label: 'CUSD adoption and partnerships', pct: 40, color: '#1A1A1A', desc: 'Integration grants for projects adopting CUSD' },
+  { label: 'Trading liquidity', pct: 25, color: '#595959', desc: 'Deeper CUSD trading pairs on Canton' },
+  { label: 'Builder grants', pct: 20, color: '#999999', desc: 'Funding for developers building on Canton' },
+  { label: 'Strategic reserve', pct: 15, color: '#CCCCCC', desc: 'Partnerships and future programs' },
+]} />
+
+These are targets and may change based on what the ecosystem needs.
+
+## Purchases
+
+<FundHistory />
+
+Monthly breakdowns are on the [Reserves Report](./reserves-report) page.
+
+## Transparency
+
+<Rows items={[
+  { label: 'Multisig', detail: 'CUSD Ecosystem Fund, on Canton Network', aside: 'View', href: 'https://lighthouse.fivenorth.io/party/cantonwallet-cusd-ecosystem-fund%3A%3A1220e06619076b7db52340b1d53432385b986c1cf072611afa12a9588ad261fd8d57' },
+  { label: 'Revenue source', detail: '90% of reserve economics from CUSD outstanding, paid monthly' },
+  { label: 'Reports', detail: "Brale's monthly revenue reports are published on the Reserves Report page" },
+  { label: 'Transactions', detail: 'All fund transactions are on-chain and publicly verifiable' },
+]} />
+
+## Work with us
+
+<Cards items={[
+  { title: 'Integration grants', desc: 'Projects that use CUSD for payments, treasury, lending or settlement can apply for $CC grants.' },
+  { title: 'Early access', desc: 'Active partners get priority access to new Send infrastructure, APIs and Canton tooling.' },
+]} />
+
+See [CUSD Partners](./partners) for how to apply.
+
+<Note>The CUSD Ecosystem Fund is operated at the discretion of Send Foundation and may be modified, suspended, or discontinued at any time. Fund operations do not constitute a guarantee of $CC price support or appreciation. $CC is a digital asset subject to market volatility and may lose value. Partner incentives and grants are discretionary, not guaranteed, and subject to separate eligibility criteria. This page is for informational purposes only and does not constitute investment advice.</Note>

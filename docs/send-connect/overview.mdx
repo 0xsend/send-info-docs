@@ -5,4 +5,102 @@ title: Overview
 
 # Send Connect
 
-<SendConnect />
+The browser extension that connects you to Canton apps. Install it in seconds and sign with a passkey.
+
+<Actions items={[
+  { label: 'Install on Chrome', href: 'https://chromewebstore.google.com/detail/send-connect/ldmohiccoioolenadmogclhoklmanpgi' },
+  { label: 'For developers', href: '#for-developers' },
+]} />
+
+<Stats items={[
+  { label: 'Standard', value: 'CIP-103', note: 'window.canton provider' },
+  { label: 'Signing', value: 'Passkey', note: 'No seed phrases' },
+  { label: 'Browser', value: 'Chrome', note: 'Manifest V3' },
+]} />
+
+## How it works
+
+<Steps items={[
+  { title: 'Install', desc: 'One click from the Chrome Web Store. No seed phrase and no setup wizard.' },
+  { title: 'Connect', desc: 'Visit a Canton app. It detects Send Connect and asks to connect.' },
+  { title: 'Sign', desc: 'Approve with a passkey: Face ID, Touch ID or a hardware key.' },
+]} />
+
+## Features
+
+<Rows items={[
+  { label: 'Passkey signing', detail: 'WebAuthn PRF replaces seed phrases, with a hardware-backed check on every transaction.' },
+  { label: 'CIP-103 standard', detail: 'Implements the Canton window.canton provider standard. Works with any compliant app.' },
+  { label: 'EIP-6963 discovery', detail: 'Apps can detect Send Connect and offer it alongside other Canton wallets.' },
+  { label: 'Allowlisted RPC', detail: 'ledgerApi only proxies safe GET and POST paths. Admin endpoints are blocked by design.' },
+  { label: 'Open source', detail: 'Built on the @sigilry/dapp standards, so you are not locked in to one vendor.' },
+]} />
+
+## Apps using it
+
+<LinkCards items={[
+  { title: 'Hundred Exchange', desc: 'Trade and manage positions on Canton', href: 'https://www.hundred.exchange' },
+]} />
+
+## For developers
+
+`@sigilry/react` gives you wagmi-style hooks for Canton: connect, sign, submit commands and stream ledger updates. The underlying `@sigilry/dapp` package ships the typed CIP-103 provider, transport and Zod schemas.
+
+### 1. Wrap your app
+
+```tsx
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { CantonReactProvider } from '@sigilry/react'
+
+const queryClient = new QueryClient()
+
+<QueryClientProvider client={queryClient}>
+  <CantonReactProvider>
+    <App />
+  </CantonReactProvider>
+</QueryClientProvider>
+```
+
+### 2. Connect, sign, submit
+
+```tsx
+import { useConnect, useActiveAccount, useSubmitCommand } from '@sigilry/react'
+
+function TransferButton() {
+  // opens the Send Connect approval flow
+  const { connect, isPending } = useConnect()
+  const account = useActiveAccount()
+  const { submitAsync } = useSubmitCommand()
+
+  if (!account.data) return <button onClick={connect}>Connect</button>
+
+  return <button onClick={() => submitAsync({
+    commands: [{ ExerciseCommand: { /* DAML */ } }],
+    actAs: [account.data.partyId],
+  })}>Transfer</button>
+}
+```
+
+### CIP-103 methods
+
+| Method | What it does |
+|---|---|
+| `connect` | Authenticate and open a session |
+| `status` | Get the current connection, session and network state |
+| `listAccounts` | Return the wallets the user has authorized |
+| `getPrimaryAccount` | Return the active wallet for signing |
+| `prepareExecuteAndWait` | Sign and submit a Canton command, then wait for finality |
+| `signMessage` | Sign any message with the passkey credential |
+| `ledgerApi` | Proxy allowlisted JSON API calls with the user's auth |
+
+### Open standards
+
+The window.canton standard, message schemas and developer SDK live under Sigilry. It's open source, and any Canton wallet can use it. Send Connect is one implementation.
+
+<LinkCards items={[
+  { title: 'GitHub', desc: 'sigilry/sigilry', href: 'https://github.com/sigilry/sigilry' },
+  { title: '@sigilry/react', desc: 'npm package', href: 'https://www.npmjs.com/package/@sigilry/react' },
+  { title: '@sigilry/dapp', desc: 'npm package', href: 'https://www.npmjs.com/package/@sigilry/dapp' },
+]} />
+
+Want to build with us? Email [builders@send.it](mailto:builders@send.it), or read more at [sigilry.org](https://sigilry.org).
