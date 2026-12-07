@@ -102,6 +102,8 @@ export default function DocsLayout({ children, treeData, headings = [] }) {
   const sectionLandingPath = section ? `/docs/${section}` : null;
   const shouldShowHero = isRoot || isSectionLanding;
   // Short plain line under each section's hero title (brand look: no baked-in banner text).
+  // Optional illustration on the right of a section hero.
+  const heroArtMap = { 'send-token': '/img/send-token-hero.png' };
   const heroSubMap = {
     welcome: 'The foundation behind Send.',
     'send-token': 'SEND, the token behind the Send network.',
@@ -187,7 +189,7 @@ export default function DocsLayout({ children, treeData, headings = [] }) {
           {isRoot && <HomeLanding />}
           {shouldShowHero && !isRoot && (
             <>
-              <WelcomeHero title={sectionLabel} sub={heroSubMap[effectiveSection]} photos={false} />
+              <WelcomeHero title={sectionLabel} sub={heroSubMap[effectiveSection]} photos={false} art={heroArtMap[effectiveSection]} />
               {heroCards.length > 0 && (
                 <div className={`navigation-grid ${isRoot ? 'grid-2-col' : 'grid-3-col'}`}>
                   {heroCards.map((card) => (

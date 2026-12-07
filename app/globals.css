@@ -2068,6 +2068,15 @@ body { -webkit-font-smoothing: antialiased; }
   box-shadow: var(--brand-card-shadow);
   padding: 48px 48px 44px;
 }
+.brand-hero--art {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 420px);
+  align-items: center;
+  gap: 24px;
+  padding: 20px 32px 20px 48px;
+  overflow: hidden;
+}
+.brand-hero-art { width: 100%; height: auto; display: block; margin: -24px 0 -36px; }
 .brand-hero-copy { text-align: center; }
 .brand-hero--text .brand-hero-copy { text-align: left; }
 .brand-hero-title {
@@ -2092,6 +2101,8 @@ body { -webkit-font-smoothing: antialiased; }
 @media (max-width: 1100px) {
   .brand-hero { grid-template-columns: 1fr; }
   .brand-hero-photo { display: none; }
+  .brand-hero--art { grid-template-columns: 1fr; padding: 48px 48px 44px; }
+  .brand-hero-art { display: none; }
 }
 
 /* Cards */
