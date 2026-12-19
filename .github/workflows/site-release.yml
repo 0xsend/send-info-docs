@@ -1,0 +1,73 @@
+name: Documentation release
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Drill restores the previous release. Rollback requires a known prior production ID.
+        type: choice
+        options: [drill, deploy, rollback]
+        required: true
+      expected_version:
+        description: Current production deployment ID for info.send.it
+        required: true
+        type: string
+      restore_id:
+        description: Earlier verified production deployment ID for rollback only
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-production
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.ref_protected
+    environment: docs-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Require a release operator for the dispatch and any rerun
+        env:
+          OPERATORS: ${{ vars.DOCS_RELEASE_OPERATORS }}
+          REQUESTED_BY: ${{ github.actor }}
+          STARTED_BY: ${{ github.triggering_actor }}
+        run: |
+          [[ -n "$OPERATORS" ]]
+          for actor in "$REQUESTED_BY" "$STARTED_BY"; do
+            grep -Fxq -- "$actor" <<< "$OPERATORS" || exit 1
+          done
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Test recovery without credentials
+        run: node --test tests/site-release.test.mjs
+      - name: Verify the pinned Vercel CLI before accessing production
+        if: inputs.operation != 'rollback'
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsS --max-time 90 -o cli.tgz https://registry.npmjs.org/@vercel/vc-native-linux-x64/-/vc-native-linux-x64-69.5.1.tgz
+          test "$(openssl dgst -sha512 -binary cli.tgz | openssl base64 -A)" = 'qW6C39r8mLlzYqc6R3VSkYaigu07RA9t8hMDLgfqTSD29MMkMvck80+uuGLkE5s2h4sYgEpXx1IIkuc6i07Snw=='
+          tar -xzf cli.tgz package/bin/vercel
+          package/bin/vercel --version
+      - name: Require the current main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Stage, promote and verify only the documentation project
+        env:
+          VERCEL_TOKEN: ${{ secrets.DOCS_VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.DOCS_TEAM_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.DOCS_PROJECT_ID }}
+          OPERATION: ${{ inputs.operation }}
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+          RESTORE_ID: ${{ inputs.restore_id }}
+        run: node scripts/site-release.mjs
