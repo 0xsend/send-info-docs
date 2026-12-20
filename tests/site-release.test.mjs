@@ -1,10 +1,26 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { release, checkDeployment } from '../scripts/site-release.mjs'
+import { release, checkDeployment, stagedId } from '../scripts/site-release.mjs'
 
 const base = 'dpl_Base'
 const next = 'dpl_Next'
 const other = 'dpl_Other'
+
+test('read a staged production ID from the native CLI response', () => {
+  const deployment = { id: next, target: 'production', readyState: 'READY', productionUrl: null }
+  assert.equal(stagedId(JSON.stringify({ status: 'ok', deployment })), next)
+  for (const change of [{ id: '../bad' }, { id: null }, { target: 'preview' },
+    { readyState: 'ERROR' }, { productionUrl: 'https://example.com' }]) {
+    assert.throws(() => stagedId(JSON.stringify({ status: 'ok', deployment: { ...deployment, ...change } })))
+  }
+  assert.throws(() => stagedId(JSON.stringify({ status: 'error', deployment })))
+})
+
+test('reject malformed CLI responses without echoing the response', () => {
+  for (const raw of ['https://example.com', 'null', '{}', 'private response text']) {
+    assert.throws(() => stagedId(raw), error => !error.message.includes(raw))
+  }
+})
 
 function fixture() {
   return {
