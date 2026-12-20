@@ -22,6 +22,22 @@ async function api(path, method = 'GET') {
   if (method === 'GET') return response.json()
 }
 
+export function stagedId(output) {
+  let result
+  try {
+    result = JSON.parse(output)
+  } catch {
+    // A parser error can include the provider response in public job logs.
+    throw Error('Invalid staging response')
+  }
+  const deployment = result?.deployment
+  if (result?.status !== 'ok' || deployment?.target !== 'production' ||
+      deployment.readyState !== 'READY' || deployment.productionUrl != null) {
+    throw Error('Expected a ready, unpromoted production deployment')
+  }
+  return deploymentId(deployment.id)
+}
+
 export function checkDeployment(data, projectId, sha) {
   if (!projectId || data.projectId !== projectId || data.readyState !== 'READY' || data.target !== 'production') {
     throw Error('Expected a ready production build in the documentation project')
@@ -77,15 +93,17 @@ const production = {
     let output
     try {
       output = execFileSync(join(process.env.RUNNER_TEMP, 'package/bin/vercel'), [
-        'deploy', '--prod', '--skip-domain', '--force', '--non-interactive', '--yes',
+        'deploy', '--prod', '--skip-domain', '--force', '--non-interactive', '--yes', '--json',
         '--project', project, '--scope', team, '--meta', 'releaseCommit=' + sha,
       ], { encoding: 'utf8', timeout: 720_000, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
     } catch {
       throw Error('Staging failed. Inspect the project before retrying.')
     }
-    const url = new URL(output)
-    if (!/^[a-z0-9-]+\.vercel\.app$/.test(url.hostname)) throw Error('Unexpected deployment URL')
-    return checkDeployment(await api('v13/deployments/' + url.hostname), project, sha)
+    const id = stagedId(output)
+    if (checkDeployment(await api('v13/deployments/' + id), project, sha) !== id) {
+      throw Error('Staged deployment identity changed')
+    }
+    return id
   },
   promote: id => api('v10/projects/' + project + '/promote/' + deploymentId(id), 'POST'),
   rollback: id => api('v1/projects/' + project + '/rollback/' + deploymentId(id), 'POST'),
