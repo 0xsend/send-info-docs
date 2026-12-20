@@ -6,6 +6,20 @@ skipped for that build. It checks the project, commit, target and readiness
 before promoting. It never changes DNS, installs project dependencies on
 the privileged runner or downloads production environment variables.
 
+## Publishing a change
+
+[Git deployment settings](https://vercel.com/docs/project-configuration/git-configuration)
+in `vercel.json` disable automatic deployments from main. Other branches
+keep their existing preview settings. After a merge, confirm the current
+production deployment still owns the domain. An authorized operator can
+then run **Documentation release** on main with `deploy` and the live
+deployment ID in `expected_version`. Check the alias, scripts and search
+index after the workflow finishes.
+
+To restore automatic publishing, revert the main branch setting in a
+reviewed change. That merge can publish immediately. Avoid a concurrent
+workflow run and record the known-good deployment before merging.
+
 ## Environment setup
 
 Require review on main and restrict the docs-production environment to
@@ -19,7 +33,7 @@ main, excluding tags. Configure the following only in that environment.
 
 ## Drill
 
-1. Wait for current builds to finish. Keep the existing publisher available.
+1. Wait for current builds to finish. Confirm access to the recovery controls.
    Avoid concurrent merges, promotions or production builds. Check the
    production alias, record the current deployment ID, and verify its
    rollback eligibility. Record the current domain auto-assignment setting.
@@ -34,9 +48,8 @@ main, excluding tags. Configure the following only in that environment.
    production build. Confirm that the domain assignment setting matches
    the recorded setting. If a release is postponed, use the project's
    rollback controls to restore the intended publishing behavior.
-4. Keep the existing publishing path until both the recovery drill and
-   final production release pass. Handle changes to automatic publishing
-   and obsolete credentials in a separate reviewed step.
+4. Record the result of each promotion and the restoration. Verify both
+   the workflow and the live domain before retiring any recovery access.
 
 ## Recovery
 
